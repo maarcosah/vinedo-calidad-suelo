@@ -82,8 +82,12 @@ def resumen_por_parcela(lecturas: list[dict]) -> dict[str, dict]:
 # ---------------------------------------------------------------------------
 # Ejercicio 3 · Parada por longitud o por estado
 # ---------------------------------------------------------------------------
-def agrupar_en_ventanas(lecturas: list[dict], tamano: int = 10, ventana_actual: list = []) -> list[float]:
+def agrupar_en_ventanas(lecturas: list[dict], tamano: int = 10, ventana_actual: list | None = None) -> list[float]:
     """Calcula la humedad media de cada ventana consecutiva de ``tamano`` lecturas."""
+    # El valor por defecto se evalúa UNA vez al definir la función: una lista [] se compartiría
+    # entre llamadas. Con None se crea una lista nueva en cada llamada.
+    if ventana_actual is None:
+        ventana_actual = []
     medias = []
     for i, lectura in enumerate(lecturas):
         ventana_actual.append(lectura["humedad_pct"])
