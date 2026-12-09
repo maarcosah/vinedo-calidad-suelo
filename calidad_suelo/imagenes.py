@@ -116,8 +116,10 @@ def redimensionar(imagen: Image.Image, tamano: tuple[int, int]) -> Image.Image:
     Raises:
         ValueError: Si el ancho o el alto no son positivos.
     """
-    # TODO (Parte D): comprueba que el tamaño es positivo (ValueError) y devuelve imagen.resize(tamano)
-    raise NotImplementedError("Parte D: implementa redimensionar")
+    ancho, alto = tamano
+    if ancho <= 0 or alto <= 0:
+        raise ValueError(f"El ancho y el alto deben ser positivos: {tamano}")
+    return imagen.resize((ancho, alto))  # resize devuelve una imagen nueva: la original no cambia
 
 
 def imagen_a_array(imagen: Image.Image) -> np.ndarray:
@@ -143,8 +145,14 @@ def rasgos_imagen(imagen: Image.Image) -> dict[str, float]:
     Returns:
         Diccionario con ``r_medio``, ``g_medio``, ``b_medio`` y ``brillo`` (2 decimales).
     """
-    # TODO (Parte D): convierte a RGB, saca la media de cada canal con NumPy y calcula el brillo
-    raise NotImplementedError("Parte D: implementa rasgos_imagen")
+    pixeles = np.asarray(imagen.convert("RGB"), dtype=np.float64)  # forma (alto, ancho, 3)
+    r, g, b = (float(pixeles[..., canal].mean()) for canal in range(3))
+    return {
+        "r_medio": round(r, 2),
+        "g_medio": round(g, 2),
+        "b_medio": round(b, 2),
+        "brillo": round(0.299 * r + 0.587 * g + 0.114 * b, 2),
+    }
 
 
 def extraer_rasgos_carpeta(carpeta: str | Path) -> pd.DataFrame:
@@ -181,8 +189,17 @@ def crear_mosaico(
     Raises:
         ValueError: Si no hay imágenes o ``columnas`` es menor que 1.
     """
-    # TODO (Parte D): crea un lienzo con Image.new y pega cada celda con lienzo.paste
-    raise NotImplementedError("Parte D: implementa crear_mosaico")
+    if not rutas:
+        raise ValueError("No hay imágenes para crear el mosaico")
+    if columnas < 1:
+        raise ValueError(f"columnas debe ser al menos 1: {columnas}")
+    ancho, alto = tamano
+    filas = -(-len(rutas) // columnas)  # división entera redondeando hacia arriba (ceil)
+    lienzo = Image.new("RGB", (columnas * ancho, filas * alto), "white")
+    for posicion, ruta in enumerate(rutas):
+        celda = redimensionar(cargar_imagen(ruta), tamano)
+        lienzo.paste(celda, ((posicion % columnas) * ancho, (posicion // columnas) * alto))
+    return lienzo
 
 
 def main() -> None:
