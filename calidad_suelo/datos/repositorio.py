@@ -67,3 +67,16 @@ class RepositorioLecturas:
         """
         df = self.cargar()
         return df[df["parcela_id"] == parcela_id].reset_index(drop=True)
+
+    def parcelas(self) -> list[str]:
+        """Devuelve los identificadores de las parcelas que tienen lecturas.
+
+        Returns:
+            Lista de ``parcela_id`` ordenada y sin repetidos (vacía si el
+            fichero no tiene filas).
+
+        Raises:
+            FileNotFoundError: Si la ruta del repositorio no existe.
+            ValueError: Si la extensión del fichero no está soportada.
+        """
+        return sorted(self.cargar()["parcela_id"].dropna().unique().tolist())
