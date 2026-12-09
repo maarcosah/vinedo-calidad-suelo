@@ -1,0 +1,6 @@
+48 imágenes guardadas en datos/imagenes_jpg/
+Mosaico: datos\imagenes_jpg\mosaico.png · Rasgos: datos\imagenes_jpg\rasgos.csv
+      registro_id  r_medio  g_medio  b_medio  brillo
+mean        32.04    97.03    72.58    50.27   77.35
+min          1.00    81.35    60.69    42.66   64.81
+max         65.00   114.06    85.09    59.20   90.80

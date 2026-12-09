@@ -1,0 +1,4 @@
+FAILED tests/unitarios/test_excepciones.py::test_generar_imagen_muestra_tamano_no_positivo_lanza_valueerror[ancho_cero]
+FAILED tests/unitarios/test_excepciones.py::test_generar_imagen_muestra_tamano_no_positivo_lanza_valueerror[alto_cero]
+FAILED tests/unitarios/test_excepciones.py::test_generar_imagen_muestra_tamano_no_positivo_lanza_valueerror[ancho_negativo]
+3 failed, 14 passed in 1.69s

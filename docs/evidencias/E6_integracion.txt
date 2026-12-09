@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\venv\Scripts\python.exe
+hypothesis profile 'clase' -> deadline=None, max_examples=25
+metadata: {'Python': '3.12.10', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.35', 'bdd': '9.0.1', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'syrupy': '7.0.4'}}
+rootdir: C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo
+configfile: pyproject.toml
+plugins: hypothesis-6.170.35, bdd-9.0.1, cov-7.1.0, html-4.2.0, metadata-3.1.1, syrupy-7.0.4
+collecting ... collected 16 items
+
+tests/integracion/test_bd_contenedor.py::test_guardar_y_cargar_conserva_los_datos[sqlite] PASSED [  6%]
+tests/integracion/test_bd_contenedor.py::test_guardar_y_cargar_conserva_los_datos[postgres] SKIPPED [ 12%]
+tests/integracion/test_bd_contenedor.py::test_filtrar_por_parcela_equivale_a_filtrar_en_pandas[sqlite] PASSED [ 18%]
+tests/integracion/test_bd_contenedor.py::test_filtrar_por_parcela_equivale_a_filtrar_en_pandas[postgres] SKIPPED [ 25%]
+tests/integracion/test_bd_contenedor.py::test_pipeline_completo_desde_la_base_de_datos[sqlite] PASSED [ 31%]
+tests/integracion/test_bd_contenedor.py::test_pipeline_completo_desde_la_base_de_datos[postgres] SKIPPED [ 37%]
+tests/integracion/test_bd_contenedor.py::test_count_coincide_con_el_dataframe[sqlite] PASSED [ 43%]
+tests/integracion/test_bd_contenedor.py::test_los_nulos_se_conservan_en_la_base_de_datos[sqlite] PASSED [ 50%]
+tests/integracion/test_bd_contenedor.py::test_count_coincide_con_el_dataframe[postgres] SKIPPED [ 56%]
+tests/integracion/test_bd_contenedor.py::test_los_nulos_se_conservan_en_la_base_de_datos[postgres] SKIPPED [ 62%]
+tests/integracion/test_pipeline.py::test_pipeline_completo_genera_resultados PASSED [ 68%]
+tests/integracion/test_pipeline.py::test_pipeline_desde_base_de_datos PASSED [ 75%]
+tests/integracion/test_pipeline.py::test_pipeline_con_dataset_limite_de_30_filas PASSED [ 81%]
+tests/integracion/test_pipeline.py::test_metricas_json_coincide_con_el_resumen PASSED [ 87%]
+tests/integracion/test_pipeline.py::test_el_modelo_guardado_se_puede_cargar_y_esta_entrenado PASSED [ 93%]
+tests/integracion/test_pipeline.py::test_los_graficos_son_imagenes_validas PASSED [100%]
+
+=========================== short test summary info ===========================
+SKIPPED [1] tests\integracion\test_bd_contenedor.py:58: Docker no está disponible
+SKIPPED [1] tests\integracion\test_bd_contenedor.py:70: Docker no está disponible
+SKIPPED [1] tests\integracion\test_bd_contenedor.py:80: Docker no está disponible
+SKIPPED [1] tests\integracion\test_bd_contenedor.py:114: Docker no está disponible
+SKIPPED [1] tests\integracion\test_bd_contenedor.py:120: Docker no está disponible
+======================== 11 passed, 5 skipped in 4.49s ========================

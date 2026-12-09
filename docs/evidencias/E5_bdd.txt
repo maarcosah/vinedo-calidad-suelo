@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\venv\Scripts\python.exe
+hypothesis profile 'clase' -> deadline=None, max_examples=25
+metadata: {'Python': '3.12.10', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.35', 'bdd': '9.0.1', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'syrupy': '7.0.4'}}
+rootdir: C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo
+configfile: pyproject.toml
+plugins: hypothesis-6.170.35, bdd-9.0.1, cov-7.1.0, html-4.2.0, metadata-3.1.1, syrupy-7.0.4
+collecting ... collected 29 items
+
+tests/bdd/test_limpieza_lecturas.py::test_se_eliminan_las_humedades_imposibles PASSED [  3%]
+tests/bdd/test_limpieza_lecturas.py::test_los_valores_nulos_se_conservan PASSED [  6%]
+tests/bdd/test_limpieza_lecturas.py::test_fronteras_del_rango_de_humedad[-0.01-0] PASSED [ 10%]
+tests/bdd/test_limpieza_lecturas.py::test_fronteras_del_rango_de_humedad[0-1] PASSED [ 13%]
+tests/bdd/test_limpieza_lecturas.py::test_fronteras_del_rango_de_humedad[100-1] PASSED [ 17%]
+tests/bdd/test_limpieza_lecturas.py::test_fronteras_del_rango_de_humedad[100.01-0] PASSED [ 20%]
+tests/bdd/test_practica_filtrar_parcela.py::test_se_obtienen_solo_las_lecturas_de_una_parcela_existente PASSED [ 24%]
+tests/bdd/test_practica_filtrar_parcela.py::test_número_de_lecturas_de_cada_parcela[P01-3] PASSED [ 27%]
+tests/bdd/test_practica_filtrar_parcela.py::test_número_de_lecturas_de_cada_parcela[P03-1] PASSED [ 31%]
+tests/bdd/test_practica_filtrar_parcela.py::test_número_de_lecturas_de_cada_parcela[p01-0] PASSED [ 34%]
+tests/bdd/test_practica_filtrar_parcela.py::test_una_parcela_inexistente_devuelve_un_resultado_vacío PASSED [ 37%]
+tests/bdd/test_practica_media.py::test_media_de_una_lista_de_valores_típicos PASSED [ 41%]
+tests/bdd/test_practica_media.py::test_casos_límite_de_la_media[10-10] PASSED [ 44%]
+tests/bdd/test_practica_media.py::test_casos_límite_de_la_media[1, 2-1.5] PASSED [ 48%]
+tests/bdd/test_practica_media.py::test_casos_límite_de_la_media[0.1, 0.2-0.15] PASSED [ 51%]
+tests/bdd/test_practica_media.py::test_casos_límite_de_la_media[-5, 5-0] PASSED [ 55%]
+tests/bdd/test_practica_media.py::test_casos_límite_de_la_media[-3, -6--4.5] PASSED [ 58%]
+tests/bdd/test_practica_media.py::test_una_lista_vacía_se_rechaza_con_un_error PASSED [ 62%]
+tests/bdd/test_practica_redimensionar.py::test_la_copia_tiene_el_tamaño_pedido[64-64] PASSED [ 65%]
+tests/bdd/test_practica_redimensionar.py::test_la_copia_tiene_el_tamaño_pedido[100-20] PASSED [ 68%]
+tests/bdd/test_practica_redimensionar.py::test_la_copia_tiene_el_tamaño_pedido[1-1] PASSED [ 72%]
+tests/bdd/test_practica_redimensionar.py::test_un_tamaño_no_positivo_se_rechaza[0-5] PASSED [ 75%]
+tests/bdd/test_practica_redimensionar.py::test_un_tamaño_no_positivo_se_rechaza[5-0] PASSED [ 79%]
+tests/bdd/test_practica_redimensionar.py::test_un_tamaño_no_positivo_se_rechaza[-3-4] PASSED [ 82%]
+tests/bdd/test_validacion_formulario.py::test_un_formulario_correcto_no_da_error PASSED [ 86%]
+tests/bdd/test_validacion_formulario.py::test_un_campo_fuera_de_rango_se_rechaza[ph-20-pH] PASSED [ 89%]
+tests/bdd/test_validacion_formulario.py::test_un_campo_fuera_de_rango_se_rechaza[humedad_pct--5-Humedad (%)] PASSED [ 93%]
+tests/bdd/test_validacion_formulario.py::test_un_campo_fuera_de_rango_se_rechaza[altitud_m-5000-Altitud (m)] PASSED [ 96%]
+tests/bdd/test_validacion_formulario.py::test_un_texto_en_un_campo_numérico_se_rechaza PASSED [100%]
+
+============================= 29 passed in 1.37s ==============================

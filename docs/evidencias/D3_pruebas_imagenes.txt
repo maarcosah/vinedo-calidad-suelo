@@ -1,0 +1,4 @@
+..........                                                               [100%]
+--------------------------- snapshot report summary ---------------------------
+2 snapshots passed.
+10 passed in 2.17s

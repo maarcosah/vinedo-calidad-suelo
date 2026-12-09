@@ -1,0 +1,62 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.35, bdd-9.0.1, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, syrupy-7.0.4
+collected 146 items / 6 deselected / 140 selected
+
+tests\bdd\test_limpieza_lecturas.py ......                               [  4%]
+tests\bdd\test_practica_filtrar_parcela.py .....                         [  7%]
+tests\bdd\test_practica_media.py .......                                 [ 12%]
+tests\bdd\test_practica_redimensionar.py ......                          [ 17%]
+tests\bdd\test_validacion_formulario.py .....                            [ 20%]
+tests\integracion\test_bd_contenedor.py .s.s.s..ss                       [ 27%]
+tests\integracion\test_pipeline.py ......                                [ 32%]
+tests\unitarios\test_excepciones.py ....................                 [ 46%]
+tests\unitarios\test_imagenes.py .......                                 [ 51%]
+tests\unitarios\test_metricas.py .....                                   [ 55%]
+tests\unitarios\test_mocks.py ......                                     [ 59%]
+tests\unitarios\test_modelo.py ...                                       [ 61%]
+tests\unitarios\test_parametrizado.py .......................            [ 77%]
+tests\unitarios\test_preprocesado.py ......                              [ 82%]
+tests\unitarios\test_propiedades.py ......                               [ 86%]
+tests\unitarios\test_repositorio.py .........                            [ 92%]
+tests\unitarios\test_snapshot.py ....                                    [ 95%]
+tests\unitarios\test_web.py ......                                       [100%]
+
+- generated json file: C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\informes\bdd.json -
+- generated xml file: C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\informes\junit.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                                     Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------
+calidad_suelo\__init__.py                    1      0      0      0   100%
+calidad_suelo\config.py                      5      0      0      0   100%
+calidad_suelo\datos\__init__.py              0      0      0      0   100%
+calidad_suelo\datos\generador.py            84     14     18      2    82%   187, 206-217, 221
+calidad_suelo\datos\repositorio.py          26      0      6      0   100%
+calidad_suelo\datos\repositorio_sql.py      24      0      2      0   100%
+calidad_suelo\entrenar.py                   40     10      4      1    75%   81-89, 93
+calidad_suelo\imagenes.py                   84     19     20      1    81%   143, 220-238, 242
+calidad_suelo\metricas.py                   18      1      6      1    92%   54
+calidad_suelo\modelos\__init__.py            0      0      0      0   100%
+calidad_suelo\modelos\regresor.py           39      0     10      0   100%
+calidad_suelo\preprocesado.py               26      0      4      0   100%
+calidad_suelo\visualizacion.py              25      0      0      0   100%
+calidad_suelo\web.py                        78      6     16      4    89%   116, 186, 194, 201, 215, 219
+------------------------------------------------------------------------------------
+TOTAL                                      450     50     86      9    89%
+Coverage HTML written to dir informes/cobertura_html
+Coverage XML written to file informes/cobertura.xml
+--------------------------- snapshot report summary ---------------------------
+4 snapshots passed.
+- Generated html report: file:///C:/Users/usuario/Documents/repos/masterFP/desarrollo/DCSSAA/UD3/pr03-vi%C3%B1edos/vinedo-calidad-suelo/informes/pytest.html -
+=========================== short test summary info ===========================
+SKIPPED [1] tests\integracion\test_bd_contenedor.py:58: Docker no está disponible
+SKIPPED [1] tests\integracion\test_bd_contenedor.py:70: Docker no está disponible
+SKIPPED [1] tests\integracion\test_bd_contenedor.py:80: Docker no está disponible
+SKIPPED [1] tests\integracion\test_bd_contenedor.py:114: Docker no está disponible
+SKIPPED [1] tests\integracion\test_bd_contenedor.py:120: Docker no está disponible
+================ 135 passed, 5 skipped, 6 deselected in 11.91s ================

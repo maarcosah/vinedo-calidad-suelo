@@ -1,0 +1,6 @@
+{
+  "mae": 2.5063,
+  "rmse": 3.0863,
+  "r2": 0.8062
+}
+Resultados guardados en: resultados/

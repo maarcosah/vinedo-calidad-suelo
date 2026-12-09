@@ -1,0 +1,76 @@
+*   72b4d25 chore: fusiona docs/cuaderno-colab (PR #9, prototipo en Colab)
+|\  
+| * ecd7819 docs(cuaderno): añade el cuaderno del prototipo con los diez TODO resueltos y ejecutado
+|/  
+*   dbcaf95 chore: fusiona release/v0.2.0 (PR #8, versión 0.2.0)
+|\  
+| * 3e2399e chore(release): publica la versión 0.2.0 con su entrada en el CHANGELOG
+| * 2b94e3e docs(readme): documenta RepositorioLecturas.parcelas en la API y el diagrama
+| * 81469fa feat(repositorio): añade RepositorioLecturas.parcelas con la lista ordenada de parcelas
+| * 82449a8 test(repositorio): añade las pruebas de RepositorioLecturas.parcelas con su caso límite
+|/  
+*   a0e73c1 chore: fusiona release/v0.1.1 (PR #7, versión 0.1.1)
+|\  
+| * 3ad7b60 chore(release): publica la versión 0.1.1 con su entrada en el CHANGELOG
+| * ed9c563 fix(imagenes): valida que el tamaño sea positivo en generar_imagen_muestra
+| * 0a87acd test(imagenes): añade la prueba de regresión del tamaño no positivo en generar_imagen_muestra
+|/  
+*   0621a75 chore: fusiona chore/metadatos (PR #6, metadatos del paquete)
+|\  
+| * 2c304a1 build(metadatos): rellena autor, URLs del repositorio y titular de la licencia
+|/  
+*   d2d8567 chore: fusiona docs/guia-desarrollador (PR #5, documentación)
+|\  
+| * 71d1869 docs(readme): completa la guía de desarrollador con entorno, Mermaid, API, ejemplos y pruebas
+| * af39e4b docs(preprocesado): añade el docstring de preparar_matriz
+| * e528a9f docs(modelo): añade el docstring de importancias
+| * 52124d9 docs(metricas): añade el docstring de evaluar con un doctest
+| * 011a593 docs(repositorio): añade el docstring de filtrar_por_parcela
+|/  
+*   9c431c8 chore: fusiona feature/pruebas (PR #4, pruebas)
+|\  
+| * ab7c7ce test(informes): añade los informes JUnit, HTML, cobertura, BDD y Playwright
+| * 375ab85 test(e2e): añade E2E-1 a E2E-4 con Playwright (calidad baja, formulario, error y salud)
+| * 303c6ee test(contenedores): añade TC-1 del pipeline desde la BD y TC-2 con COUNT y nulos en SQL
+| * 8677e94 test(integracion): añade INT-1 con 30 filas e INT-2 con una fixture de módulo
+| * c8073bd test(bdd): añade BDD-3 de filtrar_por_parcela con parcela existente, límites e inexistente
+| * 1a3cc18 test(bdd): añade BDD-2 de redimensionar con esquemas de tamaños válidos y no positivos
+| * aaeb813 test(bdd): añade BDD-1 de la media con escenario normal, esquema de límites y error
+| * aa1c82f docs(doctests): añade DOC-1 a DOC-4 en métricas, imágenes y generador
+| * 2986b33 test(snapshot): añade SNA-1 y SNA-2 y genera sus fotos revisadas
+| * 41ee473 test(propiedades): añade PRO-1 a PRO-4 con hypothesis (error cero, idempotencia, monotonía)
+| * 0b9958d test(excepciones): añade EXC-1 a EXC-6 de tabla, generador, formato, modelo y partición
+| * 0cac70f test(mocks): añade MOC-1 a MOC-4 con patch, side_effect y wraps
+| * daad182 test(parametrizado): añade PAR-1 a PAR-4 con límites de categoría, tamaños, formatos y MAE
+| * 275c614 test(imagenes): añade EST-13 a EST-16 de muestras, carga, mosaico y rasgos
+| * 45574b4 test(modelo): añade EST-11 y EST-12 de reproducibilidad e importancias
+| * 7790311 test(metricas): añade EST-8 a EST-10 de predicción perfecta y error por parcela
+| * 529bbe7 test(preprocesado): añade EST-4 a EST-7 de nulos, matriz, codificación y partición
+| * b4b5762 test(repositorio): añade EST-1 a EST-3 de filtrado por parcela y carga desde SQLite
+| * d48cdc5 fix(preprocesado): ajusta el escalador solo con el entrenamiento para evitar la fuga de datos
+| * 2e7ea2d fix(metricas): lanza ValueError con una lista vacía y devuelve NaN en parcelas sin predicciones
+| * c6b8a03 fix(preprocesado): usa «o» en la máscara de rangos para eliminar los valores imposibles
+|/  
+*   31f7d22 chore: fusiona feature/imagenes (PR #3, imágenes con Pillow)
+|\  
+| * 934ed2e feat(imagenes): implementa crear_mosaico como hoja de contactos
+| * fea77a8 feat(imagenes): implementa rasgos_imagen con el color medio y el brillo
+| * 1c82010 feat(imagenes): implementa redimensionar con validación de tamaño positivo
+|/  
+*   48c7e82 chore: fusiona fix/depuracion (PR #2, depuración)
+|\  
+| * f56584f refactor(generador): usa day_of_year en lugar del atributo obsoleto dayofyear de pandas
+| * b2bb194 fix(ejercicios): rechaza las filas con humedad no numérica en convertir_lecturas
+| * 441802d fix(ejercicios): evita el argumento mutable por defecto en agrupar_en_ventanas
+| * 8ca0e85 fix(ejercicios): crea un diccionario nuevo por parcela en resumen_por_parcela
+| * 810a10d fix(preprocesado): elimina los nulos de X e y a la vez para que tengan el mismo índice
+| * 3b68679 fix(config): usa el nombre real de la columna conductividad_ds_m en COLUMNAS_NUMERICAS
+| * 4672333 fix(repositorio): corrige el formato de fecha al cargar las lecturas (ISO AAAA-MM-DD)
+| * 244649f fix(repositorio): añade los dos puntos que faltaban en la firma de filtrar_por_parcela
+|/  
+*   6176bc3 chore: fusiona chore/entorno (PR #1, entornos aislados)
+|\  
+| * 9b918c7 build(deps): añade seaborn a pyproject.toml con uv y guarda uv.lock
+| * dc12c60 build(deps): añade seaborn a requirements.txt y guarda las versiones exactas
+|/  
+* 894c3a6 chore: añade la plantilla inicial del componente calidad_suelo

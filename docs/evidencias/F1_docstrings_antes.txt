@@ -1,0 +1,5 @@
+Faltan 4 docstring(s):
+  - calidad_suelo\datos\repositorio.py:52 filtrar_por_parcela
+  - calidad_suelo\metricas.py:35 evaluar
+  - calidad_suelo\modelos\regresor.py:71 importancias
+  - calidad_suelo\preprocesado.py:39 preparar_matriz

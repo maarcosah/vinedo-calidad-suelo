@@ -1,0 +1,4 @@
+FAILED tests/unitarios/test_repositorio.py::test_parcelas_devuelve_la_lista_ordenada_y_sin_repetidos
+FAILED tests/unitarios/test_repositorio.py::test_parcelas_respeta_el_orden_aunque_el_fichero_no_lo_tenga
+FAILED tests/unitarios/test_repositorio.py::test_parcelas_de_un_fichero_sin_filas_es_una_lista_vacia
+3 failed, 6 passed in 0.26s

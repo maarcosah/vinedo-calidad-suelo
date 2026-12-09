@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\venv\Scripts\python.exe
+hypothesis profile 'default'
+metadata: {'Python': '3.12.10', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.35', 'bdd': '9.0.1', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'syrupy': '7.0.4'}}
+rootdir: C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo
+configfile: pyproject.toml
+plugins: hypothesis-6.170.35, bdd-9.0.1, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, syrupy-7.0.4
+collecting ... collected 7 items
+
+calidad_suelo/datos/generador.py::calidad_suelo.datos.generador.generar_dataset PASSED [ 14%]
+calidad_suelo/imagenes.py::calidad_suelo.imagenes.rasgos_imagen PASSED   [ 28%]
+calidad_suelo/imagenes.py::calidad_suelo.imagenes.redimensionar PASSED   [ 42%]
+calidad_suelo/metricas.py::calidad_suelo.metricas.error_medio_por_parcela PASSED [ 57%]
+calidad_suelo/metricas.py::calidad_suelo.metricas.evaluar PASSED         [ 71%]
+calidad_suelo/metricas.py::calidad_suelo.metricas.media PASSED           [ 85%]
+calidad_suelo/web.py::calidad_suelo.web.categoria PASSED                 [100%]
+
+============================== 7 passed in 2.51s ==============================

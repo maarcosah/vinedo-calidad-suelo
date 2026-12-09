@@ -1,0 +1,15 @@
+﻿PS> cd C:\Users\usuario\AppData\Local\Temp
+0.1.0 C:\Users\usuario\AppData\Local\Temp\prueba_whl\Lib\site-packages\calidad_suelo\__init__.py
+cwd = C:\Users\usuario\AppData\Local\Temp
+PS> calidad-suelo-entrenar --help
+usage: calidad-suelo-entrenar [-h] [--datos DATOS] [--salida SALIDA]
+                              [--tipo {bosque,ridge}] [--semilla SEMILLA]
+
+Entrena el modelo de calidad del suelo
+
+options:
+  -h, --help            show this help message and exit
+  --datos DATOS
+  --salida SALIDA
+  --tipo {bosque,ridge}
+  --semilla SEMILLA

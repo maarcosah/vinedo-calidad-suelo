@@ -1,0 +1,8 @@
+48 imágenes unidas a sus lecturas
+                      brillo  humedad_pct  materia_organica_pct
+brillo                  1.00        -0.48                 -0.74
+humedad_pct            -0.48         1.00                 -0.24
+materia_organica_pct   -0.74        -0.24                  1.00
+PNG: 48 ficheros · tamaño medio 9.42 KB · brillo medio 77.352
+JPG: 48 ficheros · tamaño medio 1.25 KB · brillo medio 77.346
+|brillo PNG - brillo JPG| por imagen: media 0.036 · máx 0.120

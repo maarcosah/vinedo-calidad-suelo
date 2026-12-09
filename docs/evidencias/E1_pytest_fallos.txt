@@ -1,0 +1,378 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\venv\Scripts\python.exe
+hypothesis profile 'clase' -> deadline=None, max_examples=25
+metadata: {'Python': '3.12.10', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.35', 'bdd': '9.0.1', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'syrupy': '7.0.4'}}
+rootdir: C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.35, bdd-9.0.1, cov-7.1.0, html-4.2.0, metadata-3.1.1, syrupy-7.0.4
+collecting ... collected 51 items / 1 skipped
+
+tests/bdd/test_limpieza_lecturas.py::test_se_eliminan_las_humedades_imposibles FAILED [  1%]
+tests/bdd/test_limpieza_lecturas.py::test_los_valores_nulos_se_conservan FAILED [  3%]
+tests/bdd/test_limpieza_lecturas.py::test_fronteras_del_rango_de_humedad[-0.01-0] FAILED [  5%]
+tests/bdd/test_limpieza_lecturas.py::test_fronteras_del_rango_de_humedad[0-1] PASSED [  7%]
+tests/bdd/test_limpieza_lecturas.py::test_fronteras_del_rango_de_humedad[100-1] PASSED [  9%]
+tests/bdd/test_limpieza_lecturas.py::test_fronteras_del_rango_de_humedad[100.01-0] FAILED [ 11%]
+tests/bdd/test_validacion_formulario.py::test_un_formulario_correcto_no_da_error PASSED [ 13%]
+tests/bdd/test_validacion_formulario.py::test_un_campo_fuera_de_rango_se_rechaza[ph-20-pH] PASSED [ 15%]
+tests/bdd/test_validacion_formulario.py::test_un_campo_fuera_de_rango_se_rechaza[humedad_pct--5-Humedad (%)] PASSED [ 17%]
+tests/bdd/test_validacion_formulario.py::test_un_campo_fuera_de_rango_se_rechaza[altitud_m-5000-Altitud (m)] PASSED [ 19%]
+tests/bdd/test_validacion_formulario.py::test_un_texto_en_un_campo_numérico_se_rechaza PASSED [ 21%]
+tests/integracion/test_bd_contenedor.py::test_guardar_y_cargar_conserva_los_datos[sqlite] PASSED [ 23%]
+tests/integracion/test_bd_contenedor.py::test_guardar_y_cargar_conserva_los_datos[postgres] SKIPPED [ 25%]
+tests/integracion/test_bd_contenedor.py::test_filtrar_por_parcela_equivale_a_filtrar_en_pandas[sqlite] PASSED [ 27%]
+tests/integracion/test_bd_contenedor.py::test_filtrar_por_parcela_equivale_a_filtrar_en_pandas[postgres] SKIPPED [ 29%]
+tests/integracion/test_pipeline.py::test_pipeline_completo_genera_resultados PASSED [ 31%]
+tests/integracion/test_pipeline.py::test_pipeline_desde_base_de_datos PASSED [ 33%]
+tests/unitarios/test_excepciones.py::test_tipo_de_modelo_no_soportado_lanza_valueerror PASSED [ 35%]
+tests/unitarios/test_excepciones.py::test_redimensionar_tamano_no_positivo_lanza_valueerror PASSED [ 37%]
+tests/unitarios/test_excepciones.py::test_cargar_imagen_inexistente_lanza_filenotfound PASSED [ 39%]
+tests/unitarios/test_imagenes.py::test_generar_imagen_muestra_tiene_el_tamano_y_modo_pedidos PASSED [ 41%]
+tests/unitarios/test_imagenes.py::test_suelo_humedo_es_mas_oscuro_que_suelo_seco PASSED [ 43%]
+tests/unitarios/test_imagenes.py::test_rasgos_de_un_color_solido PASSED  [ 45%]
+tests/unitarios/test_metricas.py::test_media_normal PASSED               [ 47%]
+tests/unitarios/test_metricas.py::test_media_lista_vacia_lanza_valueerror FAILED [ 49%]
+tests/unitarios/test_mocks.py::test_ejecutar_usa_el_repositorio_y_dibuja_los_graficos PASSED [ 50%]
+tests/unitarios/test_mocks.py::test_cargar_imagen_propaga_el_error_si_el_fichero_esta_corrupto PASSED [ 52%]
+tests/unitarios/test_modelo.py::test_entrenar_y_predecir_devuelve_una_prediccion_por_fila PASSED [ 54%]
+tests/unitarios/test_parametrizado.py::test_media_parametrizada[normal] PASSED [ 56%]
+tests/unitarios/test_parametrizado.py::test_media_parametrizada[un_solo_valor] PASSED [ 58%]
+tests/unitarios/test_parametrizado.py::test_media_parametrizada[resultado_decimal] PASSED [ 60%]
+tests/unitarios/test_parametrizado.py::test_media_parametrizada[negativos] PASSED [ 62%]
+tests/unitarios/test_parametrizado.py::test_filtrar_humedad_en_los_limites[justo_bajo_cero] FAILED [ 64%]
+tests/unitarios/test_parametrizado.py::test_filtrar_humedad_en_los_limites[limite_inferior] PASSED [ 66%]
+tests/unitarios/test_parametrizado.py::test_filtrar_humedad_en_los_limites[limite_superior] PASSED [ 68%]
+tests/unitarios/test_parametrizado.py::test_filtrar_humedad_en_los_limites[justo_sobre_100] FAILED [ 70%]
+tests/unitarios/test_preprocesado.py::test_filtrar_elimina_humedad_fuera_de_rango FAILED [ 72%]
+tests/unitarios/test_preprocesado.py::test_dividir_no_fuga_de_datos FAILED [ 74%]
+tests/unitarios/test_propiedades.py::test_la_media_esta_entre_el_minimo_y_el_maximo PASSED [ 76%]
+tests/unitarios/test_propiedades.py::test_redimensionar_siempre_devuelve_el_tamano_pedido PASSED [ 78%]
+tests/unitarios/test_repositorio.py::test_cargar_csv_devuelve_columnas_y_fechas PASSED [ 80%]
+tests/unitarios/test_repositorio.py::test_ruta_inexistente_lanza_filenotfound PASSED [ 82%]
+tests/unitarios/test_repositorio.py::test_formato_no_soportado_lanza_valueerror PASSED [ 84%]
+tests/unitarios/test_snapshot.py::test_snapshot_de_evaluar PASSED        [ 86%]
+tests/unitarios/test_snapshot.py::test_snapshot_de_rasgos_de_imagen PASSED [ 88%]
+tests/unitarios/test_web.py::test_salud_devuelve_ok PASSED               [ 90%]
+tests/unitarios/test_web.py::test_validar_entrada_correcta PASSED        [ 92%]
+tests/unitarios/test_web.py::test_validar_entrada_con_ph_fuera_de_rango PASSED [ 94%]
+tests/unitarios/test_web.py::test_api_devuelve_un_indice_entre_0_y_100 PASSED [ 96%]
+tests/unitarios/test_web.py::test_formulario_con_error_devuelve_400_y_mensaje PASSED [ 98%]
+tests/unitarios/test_web.py::test_categoria_cubre_las_tres_etiquetas PASSED [100%]
+
+================================== FAILURES ===================================
+__________________ test_se_eliminan_las_humedades_imposibles __________________
+
+fixturefunc = <function _ at 0x000001C3C96C6CA0>
+request = <FixtureRequest for <Function test_se_eliminan_las_humedades_imposibles>>
+kwargs = {'n': 2, 'contexto': {'df':    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2
+0         20.0  7.0  ...       .....             40.0             15.0
+3         30.0  7.0  ...             40.0             15.0
+
+[4 rows x 7 columns]}}
+
+    def call_fixture_func(
+        fixturefunc: _FixtureFunc[FixtureValue], request: FixtureRequest, kwargs
+    ) -> FixtureValue:
+        if inspect.isgeneratorfunction(fixturefunc):
+            fixturefunc = cast(Callable[..., Generator[FixtureValue]], fixturefunc)
+            generator = fixturefunc(**kwargs)
+            try:
+                fixture_result = next(generator)
+            except StopIteration:
+                raise ValueError(f"{request.fixturename} did not yield a value") from None
+            finalizer = functools.partial(_teardown_yield_fixture, fixturefunc, generator)
+            request.addfinalizer(finalizer)
+        else:
+            fixturefunc = cast(Callable[..., FixtureValue], fixturefunc)
+>           fixture_result = fixturefunc(**kwargs)
+                             ^^^^^^^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\_pytest\fixtures.py:1074: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+contexto = {'df':    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2
+0         20.0  7.0  ...             40.0           ......             40.0             15.0
+3         30.0  7.0  ...             40.0             15.0
+
+[4 rows x 7 columns]}
+n = 2
+
+    @then(parsers.parse("quedan {n:d} lecturas"))
+    def _(contexto, n):
+>       assert len(contexto["resultado"]) == n
+E       assert 4 == 2
+E        +  where 4 = len(   humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2\n0         20.0  7.0  ...             40.0             15.0\n1         -1.0  7.0  ...             40.0             15.0\n2        105.0  7.0  ...             40.0             15.0\n3         30.0  7.0  ...             40.0             15.0\n\n[4 rows x 7 columns])
+
+tests\bdd\test_limpieza_lecturas.py:53: AssertionError
+_____________________ test_los_valores_nulos_se_conservan _____________________
+
+fixturefunc = <function _ at 0x000001C3C96C6CA0>
+request = <FixtureRequest for <Function test_los_valores_nulos_se_conservan>>
+kwargs = {'n': 2, 'contexto': {'df':    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2
+0          NaN  7.0  ...       .....             40.0             15.0
+3         30.0  7.0  ...             40.0             15.0
+
+[4 rows x 7 columns]}}
+
+    def call_fixture_func(
+        fixturefunc: _FixtureFunc[FixtureValue], request: FixtureRequest, kwargs
+    ) -> FixtureValue:
+        if inspect.isgeneratorfunction(fixturefunc):
+            fixturefunc = cast(Callable[..., Generator[FixtureValue]], fixturefunc)
+            generator = fixturefunc(**kwargs)
+            try:
+                fixture_result = next(generator)
+            except StopIteration:
+                raise ValueError(f"{request.fixturename} did not yield a value") from None
+            finalizer = functools.partial(_teardown_yield_fixture, fixturefunc, generator)
+            request.addfinalizer(finalizer)
+        else:
+            fixturefunc = cast(Callable[..., FixtureValue], fixturefunc)
+>           fixture_result = fixturefunc(**kwargs)
+                             ^^^^^^^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\_pytest\fixtures.py:1074: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+contexto = {'df':    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2
+0          NaN  7.0  ...             40.0           ......             40.0             15.0
+3         30.0  7.0  ...             40.0             15.0
+
+[4 rows x 7 columns]}
+n = 2
+
+    @then(parsers.parse("quedan {n:d} lecturas"))
+    def _(contexto, n):
+>       assert len(contexto["resultado"]) == n
+E       assert 4 == 2
+E        +  where 4 = len(   humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2\n0          NaN  7.0  ...             40.0             15.0\n1         -1.0  7.0  ...             40.0             15.0\n2        105.0  7.0  ...             40.0             15.0\n3         30.0  7.0  ...             40.0             15.0\n\n[4 rows x 7 columns])
+
+tests\bdd\test_limpieza_lecturas.py:53: AssertionError
+________________ test_fronteras_del_rango_de_humedad[-0.01-0] _________________
+
+fixturefunc = <function _ at 0x000001C3C96C6CA0>
+request = <FixtureRequest for <Function test_fronteras_del_rango_de_humedad[-0.01-0]>>
+kwargs = {'n': 0, 'contexto': {'df':    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2
+0        -0.01  7.0  ...       .....  nitrogeno_mg_kg  radiacion_mj_m2
+0        -0.01  7.0  ...             40.0             15.0
+
+[1 rows x 7 columns]}}
+
+    def call_fixture_func(
+        fixturefunc: _FixtureFunc[FixtureValue], request: FixtureRequest, kwargs
+    ) -> FixtureValue:
+        if inspect.isgeneratorfunction(fixturefunc):
+            fixturefunc = cast(Callable[..., Generator[FixtureValue]], fixturefunc)
+            generator = fixturefunc(**kwargs)
+            try:
+                fixture_result = next(generator)
+            except StopIteration:
+                raise ValueError(f"{request.fixturename} did not yield a value") from None
+            finalizer = functools.partial(_teardown_yield_fixture, fixturefunc, generator)
+            request.addfinalizer(finalizer)
+        else:
+            fixturefunc = cast(Callable[..., FixtureValue], fixturefunc)
+>           fixture_result = fixturefunc(**kwargs)
+                             ^^^^^^^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\_pytest\fixtures.py:1074: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+contexto = {'df':    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2
+0        -0.01  7.0  ...             40.0           ......  nitrogeno_mg_kg  radiacion_mj_m2
+0        -0.01  7.0  ...             40.0             15.0
+
+[1 rows x 7 columns]}
+n = 0
+
+    @then(parsers.parse("quedan {n:d} lecturas"))
+    def _(contexto, n):
+>       assert len(contexto["resultado"]) == n
+E       assert 1 == 0
+E        +  where 1 = len(   humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2\n0        -0.01  7.0  ...             40.0             15.0\n\n[1 rows x 7 columns])
+
+tests\bdd\test_limpieza_lecturas.py:53: AssertionError
+________________ test_fronteras_del_rango_de_humedad[100.01-0] ________________
+
+fixturefunc = <function _ at 0x000001C3C96C6CA0>
+request = <FixtureRequest for <Function test_fronteras_del_rango_de_humedad[100.01-0]>>
+kwargs = {'n': 0, 'contexto': {'df':    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2
+0       100.01  7.0  ...       .....  nitrogeno_mg_kg  radiacion_mj_m2
+0       100.01  7.0  ...             40.0             15.0
+
+[1 rows x 7 columns]}}
+
+    def call_fixture_func(
+        fixturefunc: _FixtureFunc[FixtureValue], request: FixtureRequest, kwargs
+    ) -> FixtureValue:
+        if inspect.isgeneratorfunction(fixturefunc):
+            fixturefunc = cast(Callable[..., Generator[FixtureValue]], fixturefunc)
+            generator = fixturefunc(**kwargs)
+            try:
+                fixture_result = next(generator)
+            except StopIteration:
+                raise ValueError(f"{request.fixturename} did not yield a value") from None
+            finalizer = functools.partial(_teardown_yield_fixture, fixturefunc, generator)
+            request.addfinalizer(finalizer)
+        else:
+            fixturefunc = cast(Callable[..., FixtureValue], fixturefunc)
+>           fixture_result = fixturefunc(**kwargs)
+                             ^^^^^^^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\_pytest\fixtures.py:1074: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+contexto = {'df':    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2
+0       100.01  7.0  ...             40.0           ......  nitrogeno_mg_kg  radiacion_mj_m2
+0       100.01  7.0  ...             40.0             15.0
+
+[1 rows x 7 columns]}
+n = 0
+
+    @then(parsers.parse("quedan {n:d} lecturas"))
+    def _(contexto, n):
+>       assert len(contexto["resultado"]) == n
+E       assert 1 == 0
+E        +  where 1 = len(   humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2\n0       100.01  7.0  ...             40.0             15.0\n\n[1 rows x 7 columns])
+
+tests\bdd\test_limpieza_lecturas.py:53: AssertionError
+___________________ test_media_lista_vacia_lanza_valueerror ___________________
+
+    def test_media_lista_vacia_lanza_valueerror():
+        with pytest.raises(ValueError, match="vacía"):
+>           media([])
+
+tests\unitarios\test_metricas.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+valores = []
+
+    def media(valores: Sequence[float]) -> float:
+        """Calcula la media aritmética de una secuencia de números.
+    
+        Args:
+            valores: Secuencia no vacía de números.
+    
+        Returns:
+            La media aritmética.
+    
+        Raises:
+            ValueError: Si la secuencia está vacía.
+    
+        Examples:
+            >>> media([7, 8, 9])
+            8.0
+            >>> media([10])
+            10.0
+        """
+>       return sum(valores) / len(valores)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ZeroDivisionError: division by zero
+
+calidad_suelo\metricas.py:29: ZeroDivisionError
+____________ test_filtrar_humedad_en_los_limites[justo_bajo_cero] _____________
+
+df_manual =    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2
+0         20.0  7.0  ...             40.0             15.0
+... ...             40.0             15.0
+3         30.0  7.0  ...             40.0             15.0
+
+[4 rows x 7 columns]
+humedad = -0.01, se_conserva = False
+
+    @pytest.mark.parametrize(
+        "humedad, se_conserva",
+        [(-0.01, False), (0, True), (100, True), (100.01, False)],
+        ids=["justo_bajo_cero", "limite_inferior", "limite_superior", "justo_sobre_100"],
+    )
+    def test_filtrar_humedad_en_los_limites(df_manual, humedad, se_conserva):
+        df = df_manual.iloc[[0]].copy()
+        df["humedad_pct"] = humedad
+>       assert (len(filtrar_valores_imposibles(df)) == 1) is se_conserva
+E       assert (1 == 1) is False
+E        +  where 1 = len(   humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2\n0        -0.01  7.0  ...             40.0             15.0\n\n[1 rows x 7 columns])
+E        +    where    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2\n0        -0.01  7.0  ...             40.0             15.0\n\n[1 rows x 7 columns] = filtrar_valores_imposibles(   humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2\n0        -0.01  7.0  ...             40.0             15.0\n\n[1 rows x 7 columns])
+
+tests\unitarios\test_parametrizado.py:36: AssertionError
+____________ test_filtrar_humedad_en_los_limites[justo_sobre_100] _____________
+
+df_manual =    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2
+0         20.0  7.0  ...             40.0             15.0
+... ...             40.0             15.0
+3         30.0  7.0  ...             40.0             15.0
+
+[4 rows x 7 columns]
+humedad = 100.01, se_conserva = False
+
+    @pytest.mark.parametrize(
+        "humedad, se_conserva",
+        [(-0.01, False), (0, True), (100, True), (100.01, False)],
+        ids=["justo_bajo_cero", "limite_inferior", "limite_superior", "justo_sobre_100"],
+    )
+    def test_filtrar_humedad_en_los_limites(df_manual, humedad, se_conserva):
+        df = df_manual.iloc[[0]].copy()
+        df["humedad_pct"] = humedad
+>       assert (len(filtrar_valores_imposibles(df)) == 1) is se_conserva
+E       assert (1 == 1) is False
+E        +  where 1 = len(   humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2\n0       100.01  7.0  ...             40.0             15.0\n\n[1 rows x 7 columns])
+E        +    where    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2\n0       100.01  7.0  ...             40.0             15.0\n\n[1 rows x 7 columns] = filtrar_valores_imposibles(   humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2\n0       100.01  7.0  ...             40.0             15.0\n\n[1 rows x 7 columns])
+
+tests\unitarios\test_parametrizado.py:36: AssertionError
+_________________ test_filtrar_elimina_humedad_fuera_de_rango _________________
+
+df_manual =    humedad_pct   ph  ...  nitrogeno_mg_kg  radiacion_mj_m2
+0         20.0  7.0  ...             40.0             15.0
+... ...             40.0             15.0
+3         30.0  7.0  ...             40.0             15.0
+
+[4 rows x 7 columns]
+
+    def test_filtrar_elimina_humedad_fuera_de_rango(df_manual):
+        resultado = filtrar_valores_imposibles(df_manual)
+>       assert list(resultado["humedad_pct"]) == [20.0, 30.0]
+E       AssertionError: assert [20.0, -1.0, 105.0, 30.0] == [20.0, 30.0]
+E         
+E         At index 1 diff: -1.0 != 30.0
+E         Left contains 2 more items, first extra item: 105.0
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               20.0,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\unitarios\test_preprocesado.py:15: AssertionError
+________________________ test_dividir_no_fuga_de_datos ________________________
+
+df_sintetico =      registro_id parcela_id  ...  radiacion_mj_m2  indice_calidad_suelo
+0              1        P07  ...             3...                 72.87
+599          600        P07  ...             5.64                 59.14
+
+[600 rows x 14 columns]
+
+    def test_dividir_no_fuga_de_datos(df_sintetico):
+        X, y = preparar_matriz(filtrar_valores_imposibles(df_sintetico))
+        X_ent, _, _, _, _ = dividir_y_escalar(X, y)
+        # Si el escalador solo ve el entrenamiento, el entrenamiento escalado tiene media 0
+>       assert np.allclose(X_ent.mean(), 0.0, atol=1e-9)
+E       assert False
+E        +  where False = <function allclose at 0x000001C3AD8BAB30>(humedad_pct               0.008879\nph                       -0.046680\ntemperatura_suelo_c      -0.016898\nconductividad_ds_m        0.019356\nmateria_organica_pct     -0.032878\nnitrogeno_mg_kg           0.006862\nradiacion_mj_m2           0.046526\naltitud_m                -0.000563\nvariedad_Garnacha        -0.024410\nvariedad_Monastrell       0.042019\nvariedad_Pedro Ximénez   -0.021465\nvariedad_Syrah           -0.009307\nvariedad_Tempranillo      0.013685\norientacion_Norte         0.009852\norientacion_Oeste         0.009413\norientacion_Sur          -0.016923\ndtype: float64, 0.0, atol=1e-09)
+E        +    where <function allclose at 0x000001C3AD8BAB30> = np.allclose
+E        +    and   humedad_pct               0.008879\nph                       -0.046680\ntemperatura_suelo_c      -0.016898\nconductividad_ds_m        0.019356\nmateria_organica_pct     -0.032878\nnitrogeno_mg_kg           0.006862\nradiacion_mj_m2           0.046526\naltitud_m                -0.000563\nvariedad_Garnacha        -0.024410\nvariedad_Monastrell       0.042019\nvariedad_Pedro Ximénez   -0.021465\nvariedad_Syrah           -0.009307\nvariedad_Tempranillo      0.013685\norientacion_Norte         0.009852\norientacion_Oeste         0.009413\norientacion_Sur          -0.016923\ndtype: float64 = mean()
+E        +      where mean =      humedad_pct        ph  ...  orientacion_Oeste  orientacion_Sur\n401    -0.232991 -0.114287  ...          -0.627027        -0.954021\n177    -0.073494  0.050250  ...          -0.627027         1.048195\n532    -0.009461  0.116065  ...           1.594829        -0.954021\n509     0.009319 -0.104885  ...          -0.627027        -0.954021\n598     0.097610  0.022044  ...          -0.627027         1.048195\n..           ...       ...  ...                ...              ...\n136     0.005146 -0.118988  ...          -0.627027        -0.954021\n334    -0.203517  0.066704  ...          -0.627027        -0.954021\n432    -0.163480  0.012642  ...          -0.627027         1.048195\n534    -0.054323  0.022044  ...          -0.627027         1.048195\n132    -0.026936 -0.109586  ...          -0.627027        -0.954021\n\n[391 rows x 16 columns].mean
+
+tests\unitarios\test_preprocesado.py:22: AssertionError
+--------------------------- snapshot report summary ---------------------------
+2 snapshots passed.
+=========================== short test summary info ===========================
+FAILED tests/bdd/test_limpieza_lecturas.py::test_se_eliminan_las_humedades_imposibles
+FAILED tests/bdd/test_limpieza_lecturas.py::test_los_valores_nulos_se_conservan
+FAILED tests/bdd/test_limpieza_lecturas.py::test_fronteras_del_rango_de_humedad[-0.01-0]
+FAILED tests/bdd/test_limpieza_lecturas.py::test_fronteras_del_rango_de_humedad[100.01-0]
+FAILED tests/unitarios/test_metricas.py::test_media_lista_vacia_lanza_valueerror
+FAILED tests/unitarios/test_parametrizado.py::test_filtrar_humedad_en_los_limites[justo_bajo_cero]
+FAILED tests/unitarios/test_parametrizado.py::test_filtrar_humedad_en_los_limites[justo_sobre_100]
+FAILED tests/unitarios/test_preprocesado.py::test_filtrar_elimina_humedad_fuera_de_rango
+FAILED tests/unitarios/test_preprocesado.py::test_dividir_no_fuga_de_datos - ...
+=================== 9 failed, 40 passed, 3 skipped in 4.62s ===================

@@ -1,0 +1,1 @@
+Todos los elementos públicos tienen docstring.

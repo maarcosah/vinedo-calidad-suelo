@@ -1,0 +1,20 @@
+== uv
+126 passed, 6 skipped in 7.29s
+python 3.14.7 · pandas 3.1.2 · scikit-learn 1.10.0 · numpy 2.5.5
+== venv
+126 passed, 5 skipped, 6 deselected in 6.68s
+python 3.12.10 · pandas 3.1.2 · scikit-learn 1.10.0 · numpy 2.5.5
+== venv/Scripts/python -m pip list
+matplotlib         3.11.2
+pillow             13.0.0
+pytest             9.2.0
+pytest-bdd         9.0.1
+pytest-cov         7.1.0
+seaborn            0.13.2
+== uv pip list
+matplotlib        3.11.2
+pillow            13.0.0
+pytest            9.2.0
+pytest-bdd        9.0.1
+pytest-cov        7.1.0
+seaborn           0.13.2

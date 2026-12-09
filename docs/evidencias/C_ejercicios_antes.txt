@@ -1,0 +1,33 @@
+Ejercicio 1 · Litros acumulados
+  Litros totales: 1887.5
+
+Ejercicio 2 · Resumen por parcela
+  P01: n=120 alertas=7
+  P02: n=120 alertas=7
+  P03: n=120 alertas=7
+  P04: n=120 alertas=7
+  P05: n=120 alertas=7
+  P06: n=120 alertas=7
+  ❌ Cada parcela tiene 20 lecturas
+  ❌ Las parcelas no comparten diccionario
+
+Ejercicio 3 · Ventanas de humedad
+  Segunda llamada: [23.1, 26.3, 25.0]
+  ❌ La segunda llamada no arrastra datos de la primera
+
+Ejercicio 4 · Conversión de lecturas
+Traceback (most recent call last):
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\ejercicios\practica_depurador.py", line 168, in <module>
+    main()
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\ejercicios\practica_depurador.py", line 163, in main
+    EJERCICIOS[numero]()
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\ejercicios\practica_depurador.py", line 149, in ejercicio_4
+    validas, rechazadas = convertir_lecturas(filas_en_texto())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\ejercicios\practica_depurador.py", line 109, in convertir_lecturas
+    humedad = a_float(fila["humedad_pct"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\ejercicios\practica_depurador.py", line 101, in a_float
+    return float(texto)
+           ^^^^^^^^^^^^
+ValueError: could not convert string to float: 'N/D'
