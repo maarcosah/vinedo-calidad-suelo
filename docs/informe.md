@@ -496,6 +496,12 @@ Cada versión recorrió el ciclo completo: prueba nueva en rojo, código, bater�
 ## 9. Parte H · Git
 
 ```text
+*   2a292da chore: fusiona docs/informe-final (PR #10, informe final)
+|\
+| * 9438690 chore(git): marca PDF e imágenes como binarios para que autocrlf no los altere
+| * 2e7663a docs(informe): redacta el informe final y genera su PDF
+| * ... (capturas, evidencias, .gitignore, README y pruebas que pidió la cobertura)
+|/
 *   72b4d25 chore: fusiona docs/cuaderno-colab (PR #9, prototipo en Colab)
 |\
 | * ecd7819 docs(cuaderno): añade el cuaderno del prototipo con los diez TODO resueltos y ejecutado
@@ -551,7 +557,7 @@ Cada versión recorrió el ciclo completo: prueba nueva en rojo, código, bater�
 
 | Dato | Valor |
 |---|---|
-| Nº de commits | 51 commits de trabajo y 10 de fusión al cerrar el último PR |
+| Nº de commits | 57 commits de trabajo (contando el último ajuste de este informe) y 10 de fusión |
 | Pull Requests fusionados | 10 (una rama por parte: `chore/entorno`, `fix/depuracion`, `feature/imagenes`, `feature/pruebas`, `docs/guia-desarrollador`, `chore/metadatos`, `release/v0.1.1`, `release/v0.2.0`, `docs/cuaderno-colab`, `docs/informe-final`) |
 | Etiquetas | v0.1.0 · v0.1.1 · v0.2.0 |
 
@@ -559,7 +565,7 @@ Los mensajes siguen *Conventional Commits* (`tipo(ámbito): descripción`) con l
 
 ![H1](capturas/H1_grafo_git.png)
 
-*Figura H1 · `git log --oneline --graph --all`.*
+*Figura H1 · `git log --oneline --graph --all --decorate`, tras fusionar el PR #10.*
 
 ![H2](capturas/H2_pull_requests.png)
 

@@ -1,27 +1,37 @@
+*   2a292da chore: fusiona docs/informe-final (PR #10, informe final)
+|\  
+| * 9438690 chore(git): marca PDF e imágenes como binarios para que autocrlf no los altere
+| * 2e7663a docs(informe): redacta el informe final y genera su PDF
+| * e07ed60 docs(capturas): añade las capturas del informe y los marcadores de las pendientes
+| * 2875415 docs(evidencias): añade las salidas reales de los comandos de cada parte
+| * fc86617 chore(gitignore): ignora las imágenes JPG generadas para la comparación PNG/JPG
+| * f6b2e1e docs(readme): actualiza los resultados de la última ejecución de pruebas
+| * 926cc66 test(excepciones): cubre los errores de crear_mosaico e importancias que mostró la cobertura
+|/  
 *   72b4d25 chore: fusiona docs/cuaderno-colab (PR #9, prototipo en Colab)
 |\  
-| * ecd7819 docs(cuaderno): añade el cuaderno del prototipo con los diez TODO resueltos y ejecutado
+| * ecd7819 (docs/cuaderno-colab) docs(cuaderno): añade el cuaderno del prototipo con los diez TODO resueltos y ejecutado
 |/  
-*   dbcaf95 chore: fusiona release/v0.2.0 (PR #8, versión 0.2.0)
+*   dbcaf95 (tag: v0.2.0) chore: fusiona release/v0.2.0 (PR #8, versión 0.2.0)
 |\  
-| * 3e2399e chore(release): publica la versión 0.2.0 con su entrada en el CHANGELOG
+| * 3e2399e (release/v0.2.0) chore(release): publica la versión 0.2.0 con su entrada en el CHANGELOG
 | * 2b94e3e docs(readme): documenta RepositorioLecturas.parcelas en la API y el diagrama
 | * 81469fa feat(repositorio): añade RepositorioLecturas.parcelas con la lista ordenada de parcelas
 | * 82449a8 test(repositorio): añade las pruebas de RepositorioLecturas.parcelas con su caso límite
 |/  
-*   a0e73c1 chore: fusiona release/v0.1.1 (PR #7, versión 0.1.1)
+*   a0e73c1 (tag: v0.1.1) chore: fusiona release/v0.1.1 (PR #7, versión 0.1.1)
 |\  
-| * 3ad7b60 chore(release): publica la versión 0.1.1 con su entrada en el CHANGELOG
+| * 3ad7b60 (release/v0.1.1) chore(release): publica la versión 0.1.1 con su entrada en el CHANGELOG
 | * ed9c563 fix(imagenes): valida que el tamaño sea positivo en generar_imagen_muestra
 | * 0a87acd test(imagenes): añade la prueba de regresión del tamaño no positivo en generar_imagen_muestra
 |/  
 *   0621a75 chore: fusiona chore/metadatos (PR #6, metadatos del paquete)
 |\  
-| * 2c304a1 build(metadatos): rellena autor, URLs del repositorio y titular de la licencia
+| * 2c304a1 (chore/metadatos) build(metadatos): rellena autor, URLs del repositorio y titular de la licencia
 |/  
-*   d2d8567 chore: fusiona docs/guia-desarrollador (PR #5, documentación)
+*   d2d8567 (tag: v0.1.0) chore: fusiona docs/guia-desarrollador (PR #5, documentación)
 |\  
-| * 71d1869 docs(readme): completa la guía de desarrollador con entorno, Mermaid, API, ejemplos y pruebas
+| * 71d1869 (docs/guia-desarrollador) docs(readme): completa la guía de desarrollador con entorno, Mermaid, API, ejemplos y pruebas
 | * af39e4b docs(preprocesado): añade el docstring de preparar_matriz
 | * e528a9f docs(modelo): añade el docstring de importancias
 | * 52124d9 docs(metricas): añade el docstring de evaluar con un doctest
@@ -29,7 +39,7 @@
 |/  
 *   9c431c8 chore: fusiona feature/pruebas (PR #4, pruebas)
 |\  
-| * ab7c7ce test(informes): añade los informes JUnit, HTML, cobertura, BDD y Playwright
+| * ab7c7ce (feature/pruebas) test(informes): añade los informes JUnit, HTML, cobertura, BDD y Playwright
 | * 375ab85 test(e2e): añade E2E-1 a E2E-4 con Playwright (calidad baja, formulario, error y salud)
 | * 303c6ee test(contenedores): añade TC-1 del pipeline desde la BD y TC-2 con COUNT y nulos en SQL
 | * 8677e94 test(integracion): añade INT-1 con 30 filas e INT-2 con una fixture de módulo
@@ -53,13 +63,13 @@
 |/  
 *   31f7d22 chore: fusiona feature/imagenes (PR #3, imágenes con Pillow)
 |\  
-| * 934ed2e feat(imagenes): implementa crear_mosaico como hoja de contactos
+| * 934ed2e (feature/imagenes) feat(imagenes): implementa crear_mosaico como hoja de contactos
 | * fea77a8 feat(imagenes): implementa rasgos_imagen con el color medio y el brillo
 | * 1c82010 feat(imagenes): implementa redimensionar con validación de tamaño positivo
 |/  
 *   48c7e82 chore: fusiona fix/depuracion (PR #2, depuración)
 |\  
-| * f56584f refactor(generador): usa day_of_year en lugar del atributo obsoleto dayofyear de pandas
+| * f56584f (fix/depuracion) refactor(generador): usa day_of_year en lugar del atributo obsoleto dayofyear de pandas
 | * b2bb194 fix(ejercicios): rechaza las filas con humedad no numérica en convertir_lecturas
 | * 441802d fix(ejercicios): evita el argumento mutable por defecto en agrupar_en_ventanas
 | * 8ca0e85 fix(ejercicios): crea un diccionario nuevo por parcela en resumen_por_parcela
@@ -70,7 +80,7 @@
 |/  
 *   6176bc3 chore: fusiona chore/entorno (PR #1, entornos aislados)
 |\  
-| * 9b918c7 build(deps): añade seaborn a pyproject.toml con uv y guarda uv.lock
+| * 9b918c7 (chore/entorno) build(deps): añade seaborn a pyproject.toml con uv y guarda uv.lock
 | * dc12c60 build(deps): añade seaborn a requirements.txt y guarda las versiones exactas
 |/  
 * 894c3a6 chore: añade la plantilla inicial del componente calidad_suelo
