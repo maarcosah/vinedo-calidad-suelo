@@ -69,9 +69,12 @@ def dividir_y_escalar(
     Raises:
         ValueError: Si ``test_size`` no está entre 0 y 1.
     """
-    escalador = StandardScaler().fit(X)
-    X_esc = pd.DataFrame(escalador.transform(X), columns=X.columns, index=X.index)
-    X_ent_esc, X_pru_esc, y_ent, y_pru = train_test_split(
-        X_esc, y, test_size=test_size, random_state=semilla
-    )
+    if not 0 < test_size < 1:
+        raise ValueError(f"test_size debe estar entre 0 y 1 (sin incluirlos): {test_size}")
+    # Primero se parte y DESPUÉS se ajusta el escalador, solo con el entrenamiento:
+    # así las medias y desviaciones no incluyen información del conjunto de prueba.
+    X_ent, X_pru, y_ent, y_pru = train_test_split(X, y, test_size=test_size, random_state=semilla)
+    escalador = StandardScaler().fit(X_ent)
+    X_ent_esc = pd.DataFrame(escalador.transform(X_ent), columns=X.columns, index=X_ent.index)
+    X_pru_esc = pd.DataFrame(escalador.transform(X_pru), columns=X.columns, index=X_pru.index)
     return X_ent_esc, X_pru_esc, y_ent, y_pru, escalador
