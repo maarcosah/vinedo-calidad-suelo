@@ -26,12 +26,23 @@ def test_formato_no_soportado_lanza_valueerror(tmp_path):
 
 
 # PRÁCTICA EST-1 · filtrar_por_parcela devuelve solo las filas de esa parcela
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+def test_filtrar_por_parcela_devuelve_solo_esa_parcela(csv_pequeno, df_sintetico):
+    resultado = RepositorioLecturas(csv_pequeno).filtrar_por_parcela("P03")
+    assert set(resultado["parcela_id"]) == {"P03"}
+    assert len(resultado) == (df_sintetico["parcela_id"] == "P03").sum()
 
 
 # PRÁCTICA EST-2 · filtrar_por_parcela con una parcela que no existe devuelve un DataFrame vacío
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+def test_filtrar_por_parcela_inexistente_devuelve_vacio(csv_pequeno):
+    resultado = RepositorioLecturas(csv_pequeno).filtrar_por_parcela("P99")
+    assert isinstance(resultado, pd.DataFrame)
+    assert resultado.empty
+    assert "parcela_id" in resultado.columns  # vacío, pero con las mismas columnas
 
 
 # PRÁCTICA EST-3 · cargar desde SQLite da el mismo número de filas que el DataFrame original
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+def test_cargar_desde_sqlite_conserva_el_numero_de_filas(tmp_path, df_sintetico):
+    (ruta_db,) = guardar_dataset(df_sintetico, tmp_path / "suelo", formato="sqlite")
+    df = RepositorioLecturas(ruta_db).cargar()
+    assert len(df) == len(df_sintetico)
+    assert pd.api.types.is_datetime64_any_dtype(df["fecha"])
