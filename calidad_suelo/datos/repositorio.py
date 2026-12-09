@@ -50,6 +50,20 @@ class RepositorioLecturas:
         return df
 
     def filtrar_por_parcela(self, parcela_id: str) -> pd.DataFrame:
-        # TODO: añade el docstring (estilo Google: resumen, Args, Returns, Raises)
+        """Devuelve solo las lecturas de una parcela.
+
+        Args:
+            parcela_id: Identificador de la parcela, por ejemplo ``"P03"``
+                (distingue mayúsculas: ``"p03"`` no existe).
+
+        Returns:
+            DataFrame con las lecturas de esa parcela y el índice reiniciado
+            (0, 1, 2...). Si la parcela no existe, un DataFrame vacío con las
+            mismas columnas.
+
+        Raises:
+            FileNotFoundError: Si la ruta del repositorio no existe.
+            ValueError: Si la extensión del fichero no está soportada.
+        """
         df = self.cargar()
         return df[df["parcela_id"] == parcela_id].reset_index(drop=True)
