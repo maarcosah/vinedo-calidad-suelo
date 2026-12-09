@@ -1,0 +1,28 @@
+﻿Python 3.14.7
+Intérprete: C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\.venv\Scripts\python.exe
+Entorno virtual activo: True
+--------------------------------------------------------
+[ OK  ] numpy          2.5.5
+[ OK  ] pandas         3.1.2
+[ OK  ] scikit-learn   1.10.0
+[ OK  ] matplotlib     3.11.2
+[FALTA] seaborn
+[ OK  ] pillow         13.0.0
+[ OK  ] flask          3.1.3
+[ OK  ] sqlalchemy     2.1.10
+[ OK  ] pytest         9.2.0
+[ OK  ] pytest-cov     7.1.0
+[ OK  ] pytest-html    4.2.0
+[ OK  ] pytest-bdd     9.0.1
+[ OK  ] hypothesis     6.170.35
+[ OK  ] syrupy         7.0.4
+--------------------------------------------------------
+Opcionales (según la parte de la práctica):
+[  -  ] playwright (Parte E · E2E): no instalado
+[  -  ] testcontainers (Parte E · Testcontainers): no instalado
+[  -  ] psycopg2-binary (Parte E · Testcontainers): no instalado
+[  -  ] build (Parte G · empaquetado): no instalado
+[  -  ] twine (Parte G · publicación): no instalado
+[  -  ] Docker en marcha (necesario para Testcontainers)
+
+Faltan 1 paquete(s): seaborn

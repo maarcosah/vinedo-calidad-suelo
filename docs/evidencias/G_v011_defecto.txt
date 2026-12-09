@@ -1,0 +1,4 @@
+>>> generar_imagen_muestra(20, 2.0, tamano=(0, 5))
+<PIL.Image.Image image mode=RGB size=0x5 at 0x172DD829D00> (0, 5)
+>>> generar_imagen_muestra(20, 2.0, tamano=(-3, 4))
+ValueError: negative dimensions are not allowed

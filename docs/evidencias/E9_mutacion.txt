@@ -1,0 +1,39 @@
+### Mutación 1: preprocesado.py -> (df[columna] < minimo) pasa a (df[columna] <= minimo)
+warning: in the working copy of 'calidad_suelo/preprocesado.py', LF will be replaced by CRLF the next time Git touches it
+ calidad_suelo/preprocesado.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+4 snapshots passed.
+FAILED tests/bdd/test_limpieza_lecturas.py::test_fronteras_del_rango_de_humedad[0-1]
+FAILED tests/unitarios/test_parametrizado.py::test_filtrar_humedad_en_los_limites[limite_inferior]
+2 failed, 124 passed, 5 skipped, 6 deselected in 7.18s
+
+### Mutación 2: metricas.py -> sum(valores) / len(valores) pasa a sum(valores) / (len(valores) + 1)
+warning: in the working copy of 'calidad_suelo/metricas.py', LF will be replaced by CRLF the next time Git touches it
+ calidad_suelo/metricas.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+E         comparison failed
+E         comparison failed
+E         comparison failed
+E         comparison failed
+E         comparison failed
+E         comparison failed
+1 snapshot failed. 3 snapshots passed.
+FAILED calidad_suelo/metricas.py::calidad_suelo.metricas.error_medio_por_parcela
+FAILED calidad_suelo/metricas.py::calidad_suelo.metricas.media
+FAILED tests/bdd/test_practica_media.py::test_media_de_una_lista_de_valores_típicos
+FAILED tests/bdd/test_practica_media.py::test_casos_límite_de_la_media[10-10]
+FAILED tests/bdd/test_practica_media.py::test_casos_límite_de_la_media[1, 2-1.5]
+FAILED tests/bdd/test_practica_media.py::test_casos_límite_de_la_media[0.1, 0.2-0.15]
+FAILED tests/bdd/test_practica_media.py::test_casos_límite_de_la_media[-3, -6--4.5]
+FAILED tests/unitarios/test_metricas.py::test_media_normal - assert 6.0 == 8.0
+FAILED tests/unitarios/test_metricas.py::test_error_medio_por_parcela_calcula_cada_parcela
+FAILED tests/unitarios/test_metricas.py::test_error_medio_por_parcela_sin_predicciones_da_nan
+FAILED tests/unitarios/test_parametrizado.py::test_media_parametrizada[normal]
+FAILED tests/unitarios/test_parametrizado.py::test_media_parametrizada[un_solo_valor]
+FAILED tests/unitarios/test_parametrizado.py::test_media_parametrizada[resultado_decimal]
+FAILED tests/unitarios/test_propiedades.py::test_la_media_esta_entre_el_minimo_y_el_maximo
+FAILED tests/unitarios/test_snapshot.py::test_snapshot_de_error_por_parcela_con_nan
+15 failed, 117 passed, 5 skipped, 6 deselected in 7.40s
+
+### Tras git restore
+126 passed, 5 skipped, 6 deselected in 6.68s

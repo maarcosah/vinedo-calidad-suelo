@@ -1,0 +1,12 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 9c960ee..3a50b0a 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -25,6 +25,7 @@ dependencies = [
+     "pillow>=10.0",
+     "flask>=3.0",
+     "sqlalchemy>=2.0",
++    "seaborn>=0.13.2",
+ ]
+ 
+ [project.urls]

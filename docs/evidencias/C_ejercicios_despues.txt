@@ -1,0 +1,21 @@
+Ejercicio 1 · Litros acumulados
+  Litros totales: 1887.5
+
+Ejercicio 2 · Resumen por parcela
+  P01: n=20 alertas=1
+  P02: n=20 alertas=1
+  P03: n=20 alertas=2
+  P04: n=20 alertas=0
+  P05: n=20 alertas=2
+  P06: n=20 alertas=1
+  ✅ Cada parcela tiene 20 lecturas
+  ✅ Las parcelas no comparten diccionario
+
+Ejercicio 3 · Ventanas de humedad
+  Segunda llamada: [25.8, 26.8, 25.5]
+  ✅ La segunda llamada no arrastra datos de la primera
+
+Ejercicio 4 · Conversión de lecturas
+  Válidas: 117 · Rechazadas: [37, 63, 88]
+  ✅ Se rechazan exactamente 3 filas
+

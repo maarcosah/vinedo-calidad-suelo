@@ -1,0 +1,5 @@
+adding 'calidad_suelo-0.1.0.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built calidad_suelo-0.1.0.tar.gz and calidad_suelo-0.1.0-py3-none-any.whl
+Checking dist/calidad_suelo-0.1.0-py3-none-any.whl: PASSED
+Checking dist/calidad_suelo-0.1.0.tar.gz: PASSED

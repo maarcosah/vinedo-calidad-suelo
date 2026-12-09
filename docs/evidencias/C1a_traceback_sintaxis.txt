@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\calidad_suelo\entrenar.py", line 16, in <module>
+    from .datos.repositorio import RepositorioLecturas
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\calidad_suelo\datos\repositorio.py", line 52
+    def filtrar_por_parcela(self, parcela_id: str) -> pd.DataFrame
+                                                                  ^
+SyntaxError: expected ':'

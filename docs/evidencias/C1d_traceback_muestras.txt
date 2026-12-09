@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\calidad_suelo\entrenar.py", line 93, in <module>
+    main()
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\calidad_suelo\entrenar.py", line 87, in main
+    resumen = ejecutar(a.datos, a.salida, a.tipo, a.semilla)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\calidad_suelo\entrenar.py", line 51, in ejecutar
+    X_ent, X_pru, y_ent, y_pru, _ = dividir_y_escalar(X, y, test_size=test_size, semilla=semilla)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\calidad_suelo\preprocesado.py", line 73, in dividir_y_escalar
+    X_ent_esc, X_pru_esc, y_ent, y_pru = train_test_split(
+                                         ^^^^^^^^^^^^^^^^^
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\venv\Lib\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\venv\Lib\site-packages\sklearn\model_selection\_split.py", line 2913, in train_test_split
+    arrays = indexable(*arrays)
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\venv\Lib\site-packages\sklearn\utils\validation.py", line 516, in indexable
+    check_consistent_length(*result)
+  File "C:\Users\usuario\Documents\repos\masterFP\desarrollo\DCSSAA\UD3\pr03-viñedos\vinedo-calidad-suelo\venv\Lib\site-packages\sklearn\utils\validation.py", line 454, in check_consistent_length
+    raise ValueError(
+ValueError: Found input variables with inconsistent numbers of samples: [1614, 2000]
