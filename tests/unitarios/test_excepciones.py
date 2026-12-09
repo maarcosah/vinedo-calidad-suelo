@@ -30,24 +30,44 @@ def test_cargar_imagen_inexistente_lanza_filenotfound(tmp_path):
 
 
 # PRÁCTICA EXC-1 · RepositorioSQL rechaza un nombre de tabla peligroso con ValueError
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+def test_repositorio_sql_rechaza_tabla_peligrosa():
+    with pytest.raises(ValueError, match="no válido"):
+        RepositorioSQL("sqlite://", tabla="lecturas; DROP TABLE lecturas")
 
 
 # PRÁCTICA EXC-2 · generar_dataset lanza ValueError con 0 registros y con pct_nulos fuera de [0, 1)
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+@pytest.mark.parametrize(
+    "parametros",
+    [{"n_registros": 0}, {"pct_nulos": 1.0}, {"pct_nulos": -0.1}],
+    ids=["cero_registros", "pct_nulos_1", "pct_nulos_negativo"],
+)
+def test_generar_dataset_rechaza_parametros_fuera_de_rango(parametros):
+    with pytest.raises(ValueError):
+        generar_dataset(**parametros)
 
 
 # PRÁCTICA EXC-3 · guardar_muestras lanza ValueError si el formato de imagen no es válido
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+def test_guardar_muestras_formato_no_valido(tmp_path, df_sintetico):
+    with pytest.raises(ValueError, match="no válido"):
+        guardar_muestras(df_sintetico.head(2), tmp_path, formato="gif")
+    assert not any(tmp_path.iterdir())  # se valida antes de escribir nada
 
 
 # PRÁCTICA EXC-4 · predecir sin entrenar lanza RuntimeError
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+def test_predecir_sin_entrenar_lanza_runtimeerror():
+    with pytest.raises(RuntimeError, match="no está entrenado"):
+        RegresorCalidadSuelo(tipo="ridge").predecir([[0.0]])
 
 
 # PRÁCTICA EXC-5 · dividir_y_escalar lanza ValueError si test_size está fuera de (0, 1)
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+@pytest.mark.parametrize("test_size", [0, 1, -0.2, 1.5])
+def test_dividir_rechaza_test_size_fuera_de_rango(df_sintetico, test_size):
+    X, y = preparar_matriz(df_sintetico)
+    with pytest.raises(ValueError, match="test_size"):
+        dividir_y_escalar(X, y, test_size=test_size)
 
 
 # PRÁCTICA EXC-6 · preparar_matriz lanza KeyError si falta una columna necesaria
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+def test_preparar_matriz_sin_columna_lanza_keyerror(df_sintetico):
+    with pytest.raises(KeyError, match="ph"):
+        preparar_matriz(df_sintetico.drop(columns="ph"))
