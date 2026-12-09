@@ -207,14 +207,14 @@ Con navegador: `python -m calidad_suelo.web` y abre <http://127.0.0.1:5000>.
 
 | Tipo | Comando exacto | Última ejecución |
 |---|---|---|
-| Todas (sin E2E) | `python -m pytest -v` | 132 superadas · 5 saltadas (PostgreSQL sin Docker) |
-| Unitarias | `python -m pytest tests/unitarios -v` | 92 superadas |
+| Todas (sin E2E) | `python -m pytest -v` | 135 superadas · 5 saltadas (PostgreSQL sin Docker) |
+| Unitarias | `python -m pytest tests/unitarios -v` | 95 superadas |
 | Doctests | `python -m pytest --doctest-modules calidad_suelo -v` | 7 superados |
 | Integración (fixtures) | `python -m pytest tests/integracion/test_pipeline.py -v` | 6 superadas |
 | Integración con BD real (Testcontainers) | `python -m pytest tests/integracion/test_bd_contenedor.py -v` (o `-m docker`) | 5 superadas (SQLite) · 5 saltadas (PostgreSQL, sin Docker) |
 | BDD | `python -m pytest tests/bdd -v --cucumberjson=informes/bdd.json` | 29 escenarios superados |
 | E2E (Playwright) | `python -m pytest -m e2e --browser chromium -v` | 6 superadas |
-| Cobertura | `python -m pytest --cov=calidad_suelo --cov-branch --cov-report=term-missing` | 87 % (líneas + ramas) |
+| Cobertura | `python -m pytest --cov=calidad_suelo --cov-branch --cov-report=term-missing` | 89 % (88,9 % líneas · 87,2 % ramas) |
 | Todos los informes | ver `guias/guia_pruebas.md`, apartado 6, y `python scripts/resumen_informes.py` | en `informes/` |
 
 Con `uv`, antepón `uv run` (por ejemplo `uv run pytest -q`). Las pruebas E2E están excluidas por defecto (`addopts = "-m 'not e2e'"`).
