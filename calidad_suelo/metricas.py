@@ -33,7 +33,23 @@ def media(valores: Sequence[float]) -> float:
 
 
 def evaluar(y_real: Sequence[float], y_pred: Sequence[float]) -> dict[str, float]:
-    # TODO: añade el docstring (estilo Google: resumen, Args, Returns, Raises)
+    """Calcula las métricas de regresión de unas predicciones.
+
+    Args:
+        y_real: Valores reales del índice de calidad.
+        y_pred: Valores predichos, en el mismo orden y con la misma longitud.
+
+    Returns:
+        Diccionario ``{"mae", "rmse", "r2"}`` con valores redondeados a 4
+        decimales. Una predicción perfecta da MAE 0, RMSE 0 y R² 1.
+
+    Raises:
+        ValueError: Si ``y_real`` e ``y_pred`` tienen longitudes distintas.
+
+    Examples:
+        >>> evaluar([10, 20, 30], [10, 20, 30])
+        {'mae': 0.0, 'rmse': 0.0, 'r2': 1.0}
+    """
     if len(y_real) != len(y_pred):
         raise ValueError("y_real e y_pred deben tener la misma longitud")
     return {
