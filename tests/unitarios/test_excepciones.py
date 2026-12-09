@@ -5,7 +5,13 @@ from PIL import Image
 
 from calidad_suelo.datos.generador import generar_dataset
 from calidad_suelo.datos.repositorio_sql import RepositorioSQL
-from calidad_suelo.imagenes import cargar_imagen, generar_imagen_muestra, guardar_muestras, redimensionar
+from calidad_suelo.imagenes import (
+    cargar_imagen,
+    crear_mosaico,
+    generar_imagen_muestra,
+    guardar_muestras,
+    redimensionar,
+)
 from calidad_suelo.modelos.regresor import RegresorCalidadSuelo
 from calidad_suelo.preprocesado import dividir_y_escalar, preparar_matriz
 
@@ -78,3 +84,21 @@ def test_preparar_matriz_sin_columna_lanza_keyerror(df_sintetico):
 def test_generar_imagen_muestra_tamano_no_positivo_lanza_valueerror(tamano):
     with pytest.raises(ValueError, match="positivos"):
         generar_imagen_muestra(20, 2.0, tamano=tamano)
+
+
+# Huecos detectados con el informe de cobertura (líneas en rojo de imagenes.py y regresor.py)
+@pytest.mark.parametrize(
+    "rutas, columnas, mensaje",
+    [([], 4, "No hay imágenes"), (["a.png"], 0, "columnas")],
+    ids=["sin_imagenes", "cero_columnas"],
+)
+def test_crear_mosaico_rechaza_entradas_no_validas(rutas, columnas, mensaje):
+    with pytest.raises(ValueError, match=mensaje):
+        crear_mosaico(rutas, columnas=columnas)
+
+
+def test_importancias_solo_con_bosque_entrenado():
+    with pytest.raises(ValueError, match="Solo el bosque"):
+        RegresorCalidadSuelo(tipo="ridge").importancias()
+    with pytest.raises(RuntimeError, match="no está entrenado"):
+        RegresorCalidadSuelo(tipo="bosque").importancias()
