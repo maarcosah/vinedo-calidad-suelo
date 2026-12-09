@@ -46,3 +46,23 @@ def test_cargar_desde_sqlite_conserva_el_numero_de_filas(tmp_path, df_sintetico)
     df = RepositorioLecturas(ruta_db).cargar()
     assert len(df) == len(df_sintetico)
     assert pd.api.types.is_datetime64_any_dtype(df["fecha"])
+
+
+# v0.2.0 · RepositorioLecturas.parcelas(): lista ordenada y sin repetidos
+def test_parcelas_devuelve_la_lista_ordenada_y_sin_repetidos(csv_pequeno, df_sintetico):
+    parcelas = RepositorioLecturas(csv_pequeno).parcelas()
+    assert parcelas == sorted(df_sintetico["parcela_id"].unique())
+    assert len(parcelas) == len(set(parcelas))
+    assert all(isinstance(p, str) for p in parcelas)
+
+
+def test_parcelas_respeta_el_orden_aunque_el_fichero_no_lo_tenga(tmp_path, df_sintetico):
+    ruta = tmp_path / "desordenado.csv"
+    df_sintetico.head(5).assign(parcela_id=["P09", "P02", "P09", "P10", "P02"]).to_csv(ruta, index=False)
+    assert RepositorioLecturas(ruta).parcelas() == ["P02", "P09", "P10"]
+
+
+def test_parcelas_de_un_fichero_sin_filas_es_una_lista_vacia(tmp_path, df_sintetico):
+    ruta = tmp_path / "vacio.csv"
+    df_sintetico.head(0).to_csv(ruta, index=False)  # solo la cabecera
+    assert RepositorioLecturas(ruta).parcelas() == []

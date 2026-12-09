@@ -2,7 +2,7 @@
 
 Componente de Python que estima el **índice de calidad del suelo (0-100)** de una parcela de viñedo a partir de las lecturas de sus sensores (humedad, pH, temperatura, conductividad, materia orgánica, nitrógeno y radiación), la altitud, la variedad y la orientación. Incluye la lectura de datos desde CSV, SQLite o cualquier base de datos de SQLAlchemy, la limpieza de fallos de sensor, un modelo de regresión (bosque aleatorio o Ridge), métricas, gráficos, el tratamiento de las fotos de las muestras con Pillow y una pequeña aplicación web. Está pensado para el equipo de datos de la cooperativa que tenga que **mantenerlo o ampliarlo**: decidir dónde regar o fertilizar es cosa de la aplicación que lo use.
 
-> Versión actual: **0.1.1** · Python ≥ 3.10 · Licencia MIT · Historial en [`CHANGELOG.md`](CHANGELOG.md)
+> Versión actual: **0.2.0** · Python ≥ 3.10 · Licencia MIT · Historial en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 1. Entorno y dependencias
 
@@ -52,6 +52,7 @@ classDiagram
         +Path ruta
         +cargar() DataFrame
         +filtrar_por_parcela(parcela_id) DataFrame
+        +parcelas() list~str~
     }
     class RepositorioSQL {
         +str url
@@ -115,6 +116,7 @@ classDiagram
 | `RepositorioLecturas(ruta)` | Origen de datos CSV/SQLite | `ruta`: `.csv`, `.db` o `.sqlite` | — |
 | `.cargar()` | Lee todas las lecturas | — | `DataFrame` con `fecha` datetime · `FileNotFoundError`, `ValueError` |
 | `.filtrar_por_parcela(parcela_id)` | Lecturas de una parcela | `parcela_id`: `"P03"` | `DataFrame` (vacío si no existe) |
+| `.parcelas()` *(desde 0.2.0)* | Parcelas con lecturas | — | `list[str]` ordenada y sin repetidos (vacía si no hay filas) |
 | `RepositorioSQL(url, tabla="lecturas")` | Origen de datos SQLAlchemy | URL de SQLAlchemy, nombre de tabla | `ValueError` si la tabla no es un identificador |
 | `.guardar(df)` · `.cargar()` · `.filtrar_por_parcela(id)` · `.cerrar()` | Escribir, leer, filtrar, liberar conexiones | — | nº de filas · `DataFrame` · `DataFrame` · — |
 | `generar_dataset(n_registros=2000, n_parcelas=12, semilla=42, pct_nulos=0.03, pct_atipicos=0.01)` | Datos sintéticos | ver Apéndice B del enunciado | `DataFrame` · `ValueError` |
@@ -205,8 +207,8 @@ Con navegador: `python -m calidad_suelo.web` y abre <http://127.0.0.1:5000>.
 
 | Tipo | Comando exacto | Última ejecución |
 |---|---|---|
-| Todas (sin E2E) | `python -m pytest -v` | 126 superadas · 5 saltadas (PostgreSQL sin Docker) |
-| Unitarias | `python -m pytest tests/unitarios -v` | 86 superadas |
+| Todas (sin E2E) | `python -m pytest -v` | 132 superadas · 5 saltadas (PostgreSQL sin Docker) |
+| Unitarias | `python -m pytest tests/unitarios -v` | 92 superadas |
 | Doctests | `python -m pytest --doctest-modules calidad_suelo -v` | 7 superados |
 | Integración (fixtures) | `python -m pytest tests/integracion/test_pipeline.py -v` | 6 superadas |
 | Integración con BD real (Testcontainers) | `python -m pytest tests/integracion/test_bd_contenedor.py -v` (o `-m docker`) | 5 superadas (SQLite) · 5 saltadas (PostgreSQL, sin Docker) |
