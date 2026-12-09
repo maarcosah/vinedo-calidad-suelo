@@ -65,12 +65,12 @@ def litros_acumulados(lecturas: list[dict], litros_por_punto: float = 12.5) -> f
 # ---------------------------------------------------------------------------
 def resumen_por_parcela(lecturas: list[dict]) -> dict[str, dict]:
     """Cuenta lecturas, suma humedad y lista las alertas (humedad < 16) de cada parcela."""
-    plantilla = {"n": 0, "suma_humedad": 0.0, "alertas": []}
     resumen: dict[str, dict] = {}
     for lectura in lecturas:
         parcela = lectura["parcela_id"]
         if parcela not in resumen:
-            resumen[parcela] = plantilla
+            # Un diccionario (y una lista) NUEVOS por parcela: antes todas compartían el mismo objeto
+            resumen[parcela] = {"n": 0, "suma_humedad": 0.0, "alertas": []}
         datos = resumen[parcela]
         datos["n"] += 1
         datos["suma_humedad"] += lectura["humedad_pct"]
