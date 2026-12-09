@@ -31,7 +31,7 @@ def filtrar_valores_imposibles(df: pd.DataFrame, rangos: dict | None = None) -> 
     rangos = RANGOS_VALIDOS if rangos is None else rangos
     es_valida = pd.Series(True, index=df.index)
     for columna, (minimo, maximo) in rangos.items():
-        fuera_de_rango = (df[columna] < minimo) & (df[columna] > maximo)
+        fuera_de_rango = (df[columna] < minimo) | (df[columna] > maximo)
         es_valida &= ~fuera_de_rango
     return df[es_valida].copy()
 
