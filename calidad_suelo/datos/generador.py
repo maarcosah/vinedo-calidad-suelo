@@ -85,7 +85,7 @@ def generar_dataset(
     # --- Lecturas: parcela y fecha de cada una -------------------------------
     p = parcelas.iloc[rng.integers(0, n_parcelas, n)].reset_index(drop=True)
     fechas = pd.Timestamp(inicio) + pd.to_timedelta(rng.integers(0, 365, n), unit="D")
-    estacion = np.sin(2 * np.pi * (fechas.dayofyear.to_numpy() - 110) / 365)
+    estacion = np.sin(2 * np.pi * (fechas.day_of_year.to_numpy() - 110) / 365)
     altitud = p["altitud_m"].to_numpy()
     es_sur = (p["orientacion"] == "Sur").to_numpy()
     es_norte = (p["orientacion"] == "Norte").to_numpy()

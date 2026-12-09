@@ -46,10 +46,10 @@ class RepositorioLecturas:
         else:
             raise ValueError(f"Formato no soportado: {sufijo}")
 
-        df["fecha"] = pd.to_datetime(df["fecha"], format="%d/%m/%Y")
+        df["fecha"] = pd.to_datetime(df["fecha"], format="%Y-%m-%d")
         return df
 
-    def filtrar_por_parcela(self, parcela_id: str) -> pd.DataFrame
+    def filtrar_por_parcela(self, parcela_id: str) -> pd.DataFrame:
         # TODO: añade el docstring (estilo Google: resumen, Args, Returns, Raises)
         df = self.cargar()
         return df[df["parcela_id"] == parcela_id].reset_index(drop=True)
