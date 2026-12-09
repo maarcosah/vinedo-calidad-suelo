@@ -116,8 +116,10 @@ def redimensionar(imagen: Image.Image, tamano: tuple[int, int]) -> Image.Image:
     Raises:
         ValueError: Si el ancho o el alto no son positivos.
     """
-    # TODO (Parte D): comprueba que el tamaño es positivo (ValueError) y devuelve imagen.resize(tamano)
-    raise NotImplementedError("Parte D: implementa redimensionar")
+    ancho, alto = tamano
+    if ancho <= 0 or alto <= 0:
+        raise ValueError(f"El ancho y el alto deben ser positivos: {tamano}")
+    return imagen.resize((ancho, alto))  # resize devuelve una imagen nueva: la original no cambia
 
 
 def imagen_a_array(imagen: Image.Image) -> np.ndarray:
