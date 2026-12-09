@@ -37,16 +37,49 @@ def test_filtrar_humedad_en_los_limites(df_manual, humedad, se_conserva):
 
 
 # PRÁCTICA PAR-1 · categoria en los límites 69.99, 70, 79.99 y 80
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+@pytest.mark.parametrize(
+    "indice, esperada",
+    [(69.99, "baja"), (70, "media"), (79.99, "media"), (80, "alta")],
+    ids=["justo_bajo_70", "limite_70", "justo_bajo_80", "limite_80"],
+)
+def test_categoria_en_los_limites(indice, esperada):
+    assert categoria(indice) == esperada
 
 
 # PRÁCTICA PAR-2 · redimensionar con varios tamaños devuelve siempre el tamaño pedido
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+@pytest.mark.parametrize(
+    "tamano",
+    [(1, 1), (64, 64), (100, 20), (7, 300)],
+    ids=["minimo", "cuadrado", "apaisado", "vertical"],
+)
+def test_redimensionar_devuelve_el_tamano_pedido(tamano):
+    original = Image.new("RGB", (32, 32))
+    assert redimensionar(original, tamano).size == tamano
+    assert original.size == (32, 32)  # la original no cambia
 
 
 # PRÁCTICA PAR-3 · guardar_dataset escribe 1, 1 y 2 ficheros según el formato csv, sqlite o ambos
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+@pytest.mark.parametrize(
+    "formato, extensiones",
+    [("csv", {".csv"}), ("sqlite", {".db"}), ("ambos", {".csv", ".db"})],
+    ids=["csv", "sqlite", "ambos"],
+)
+def test_guardar_dataset_escribe_segun_el_formato(tmp_path, formato, extensiones):
+    rutas = guardar_dataset(generar_dataset(20), tmp_path / "suelo", formato=formato)
+    assert len(rutas) == len(extensiones)
+    assert {r.suffix for r in rutas} == extensiones
+    assert all(r.exists() for r in rutas)
 
 
 # PRÁCTICA PAR-4 · evaluar: el MAE de varios pares (real, predicho) conocidos
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+@pytest.mark.parametrize(
+    "real, predicho, mae",
+    [
+        pytest.param([10, 20], [10, 20], 0.0, id="perfecta"),
+        pytest.param([10, 20], [12, 18], 2.0, id="error_simetrico"),
+        pytest.param([0, 0, 0, 0], [1, 2, 3, 4], 2.5, id="siempre_por_encima"),
+        pytest.param([50.5, 60.25], [50, 60], 0.375, id="decimales"),
+    ],
+)
+def test_evaluar_mae_conocido(real, predicho, mae):
+    assert evaluar(real, predicho)["mae"] == pytest.approx(mae)
