@@ -46,7 +46,7 @@ class RepositorioLecturas:
         else:
             raise ValueError(f"Formato no soportado: {sufijo}")
 
-        df["fecha"] = pd.to_datetime(df["fecha"], format="%d/%m/%Y")
+        df["fecha"] = pd.to_datetime(df["fecha"], format="%Y-%m-%d")
         return df
 
     def filtrar_por_parcela(self, parcela_id: str) -> pd.DataFrame:
