@@ -37,7 +37,22 @@ def filtrar_valores_imposibles(df: pd.DataFrame, rangos: dict | None = None) -> 
 
 
 def preparar_matriz(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
-    # TODO: añade el docstring (estilo Google: resumen, Args, Returns, Raises)
+    """Construye la matriz de entrada ``X`` y el objetivo ``y`` para el modelo.
+
+    Se descartan las filas con algún nulo en las columnas de entrada o en el
+    objetivo, y las columnas categóricas se codifican en *one-hot*.
+
+    Args:
+        df: Lecturas ya filtradas, con las columnas de ``config.COLUMNAS_NUMERICAS``,
+            ``config.COLUMNAS_CATEGORICAS`` y ``config.OBJETIVO``.
+
+    Returns:
+        Tupla ``(X, y)`` con el mismo índice y sin nulos. ``X`` solo tiene
+        columnas numéricas (``variedad_*`` y ``orientacion_*`` son 0/1).
+
+    Raises:
+        KeyError: Si falta alguna de las columnas necesarias.
+    """
     columnas = COLUMNAS_NUMERICAS + COLUMNAS_CATEGORICAS
     # Se eliminan los nulos de entrada Y de objetivo a la vez: X e y conservan el mismo índice
     completas = df[columnas + [OBJETIVO]].dropna()

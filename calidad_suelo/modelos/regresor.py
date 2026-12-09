@@ -69,7 +69,16 @@ class RegresorCalidadSuelo:
         return self.modelo.predict(X)
 
     def importancias(self) -> pd.Series:
-        # TODO: añade el docstring (estilo Google: resumen, Args, Returns, Raises)
+        """Devuelve la importancia de cada variable en el bosque aleatorio.
+
+        Returns:
+            Serie con una importancia por columna de entrenamiento, ordenada de
+            mayor a menor. Las importancias suman 1.
+
+        Raises:
+            ValueError: Si el modelo no es de tipo ``"bosque"`` (Ridge no las expone).
+            RuntimeError: Si el modelo todavía no está entrenado.
+        """
         if self.tipo != "bosque":
             raise ValueError("Solo el bosque aleatorio expone importancias")
         if not self.entrenado:
