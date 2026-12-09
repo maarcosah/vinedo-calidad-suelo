@@ -189,8 +189,17 @@ def crear_mosaico(
     Raises:
         ValueError: Si no hay imágenes o ``columnas`` es menor que 1.
     """
-    # TODO (Parte D): crea un lienzo con Image.new y pega cada celda con lienzo.paste
-    raise NotImplementedError("Parte D: implementa crear_mosaico")
+    if not rutas:
+        raise ValueError("No hay imágenes para crear el mosaico")
+    if columnas < 1:
+        raise ValueError(f"columnas debe ser al menos 1: {columnas}")
+    ancho, alto = tamano
+    filas = -(-len(rutas) // columnas)  # división entera redondeando hacia arriba (ceil)
+    lienzo = Image.new("RGB", (columnas * ancho, filas * alto), "white")
+    for posicion, ruta in enumerate(rutas):
+        celda = redimensionar(cargar_imagen(ruta), tamano)
+        lienzo.paste(celda, ((posicion % columnas) * ancho, (posicion // columnas) * alto))
+    return lienzo
 
 
 def main() -> None:
