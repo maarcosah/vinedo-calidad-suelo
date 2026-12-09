@@ -145,8 +145,14 @@ def rasgos_imagen(imagen: Image.Image) -> dict[str, float]:
     Returns:
         Diccionario con ``r_medio``, ``g_medio``, ``b_medio`` y ``brillo`` (2 decimales).
     """
-    # TODO (Parte D): convierte a RGB, saca la media de cada canal con NumPy y calcula el brillo
-    raise NotImplementedError("Parte D: implementa rasgos_imagen")
+    pixeles = np.asarray(imagen.convert("RGB"), dtype=np.float64)  # forma (alto, ancho, 3)
+    r, g, b = (float(pixeles[..., canal].mean()) for canal in range(3))
+    return {
+        "r_medio": round(r, 2),
+        "g_medio": round(g, 2),
+        "b_medio": round(b, 2),
+        "brillo": round(0.299 * r + 0.587 * g + 0.114 * b, 2),
+    }
 
 
 def extraer_rasgos_carpeta(carpeta: str | Path) -> pd.DataFrame:
