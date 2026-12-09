@@ -6,7 +6,7 @@ COLUMNAS_NUMERICAS = [
     "humedad_pct",
     "ph",
     "temperatura_suelo_c",
-    "conductividad",
+    "conductividad_ds_m",
     "materia_organica_pct",
     "nitrogeno_mg_kg",
     "radiacion_mj_m2",
