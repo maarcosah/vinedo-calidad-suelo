@@ -77,8 +77,47 @@ def test_filtrar_por_parcela_equivale_a_filtrar_en_pandas(url_bd, df_sintetico):
 
 
 # PRÁCTICA TC-1 · el pipeline completo funciona leyendo desde la base de datos (SQLite y PostgreSQL)
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+def test_pipeline_completo_desde_la_base_de_datos(url_bd, df_sintetico, tmp_path):
+    repositorio = RepositorioSQL(url_bd)
+    repositorio.guardar(df_sintetico)
+    try:
+        resumen = ejecutar(None, tmp_path / "res", repositorio=repositorio)
+    finally:
+        repositorio.cerrar()
+    assert resumen["metricas"]["r2"] > 0.5
+    assert (tmp_path / "res" / "metricas.json").exists()
 
 
 # PRÁCTICA TC-2 · fixture de módulo que carga los datos y prueba un COUNT(*) y los nulos con SQL directo
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+@pytest.fixture(
+    scope="module",
+    params=[
+        "sqlite",
+        pytest.param(
+            "postgres",
+            marks=[pytest.mark.docker, pytest.mark.skipif(not _docker_disponible(), reason="Docker no está disponible")],
+        ),
+    ],
+)
+def bd_cargada(request, tmp_path_factory, df_sintetico):
+    """Carga las lecturas UNA vez por módulo (y por motor) y devuelve un motor SQLAlchemy."""
+    if request.param == "sqlite":
+        url = f"sqlite:///{tmp_path_factory.mktemp('tc2') / 'lecturas.db'}"
+    else:
+        url = request.getfixturevalue("url_postgres")
+    RepositorioSQL(url).guardar(df_sintetico)
+    motor = create_engine(url)
+    yield motor
+    motor.dispose()
+
+
+def test_count_coincide_con_el_dataframe(bd_cargada, df_sintetico):
+    with bd_cargada.connect() as conexion:
+        total = conexion.execute(text("SELECT COUNT(*) FROM lecturas")).scalar_one()
+    assert total == len(df_sintetico)
+
+
+def test_los_nulos_se_conservan_en_la_base_de_datos(bd_cargada, df_sintetico):
+    with bd_cargada.connect() as conexion:
+        nulos = conexion.execute(text("SELECT COUNT(*) FROM lecturas WHERE humedad_pct IS NULL")).scalar_one()
+    assert nulos == df_sintetico["humedad_pct"].isna().sum() > 0
