@@ -26,16 +26,35 @@ def test_redimensionar_siempre_devuelve_el_tamano_pedido(ancho, alto):
 
 
 # PRÁCTICA PRO-1 · evaluar(y, y) siempre da MAE 0 y RMSE 0, para cualquier lista
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+@given(st.lists(numeros, min_size=2, max_size=50))
+def test_evaluar_y_consigo_misma_da_error_cero(valores):
+    metricas = evaluar(valores, valores)
+    assert metricas["mae"] == 0
+    assert metricas["rmse"] == 0
 
 
 # PRÁCTICA PRO-2 · filtrar_valores_imposibles es idempotente: filtrar dos veces = filtrar una
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+@settings(max_examples=15)
+@given(st.integers(min_value=0, max_value=10_000))
+def test_filtrar_es_idempotente(semilla):
+    df = generar_dataset(60, semilla=semilla, pct_atipicos=0.2, pct_nulos=0.1)
+    una_vez = filtrar_valores_imposibles(df)
+    dos_veces = filtrar_valores_imposibles(una_vez)
+    assert dos_veces.equals(una_vez)
 
 
 # PRÁCTICA PRO-3 · categoria devuelve siempre una de tres etiquetas y nunca baja al subir el índice
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+@given(numeros, numeros)
+def test_categoria_valida_y_monotona(a, b):
+    orden = {"baja": 0, "media": 1, "alta": 2}
+    bajo, alto = sorted((a, b))
+    assert categoria(a) in orden
+    assert orden[categoria(bajo)] <= orden[categoria(alto)]
 
 
 # PRÁCTICA PRO-4 · el filtrado nunca devuelve más filas de las que recibe
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+@given(st.lists(st.one_of(numeros, st.just(float("nan"))), min_size=1, max_size=40))
+def test_filtrar_nunca_devuelve_mas_filas(humedades):
+    n = len(humedades)
+    df = generar_dataset(n, pct_nulos=0, pct_atipicos=0).assign(humedad_pct=humedades)
+    assert len(filtrar_valores_imposibles(df)) <= n
