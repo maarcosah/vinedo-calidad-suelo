@@ -25,6 +25,7 @@ dependencies = [
     "pillow>=10.0",
     "flask>=3.0",
     "sqlalchemy>=2.0",
+    "seaborn>=0.13.2",
 ]
 
 [project.urls]
