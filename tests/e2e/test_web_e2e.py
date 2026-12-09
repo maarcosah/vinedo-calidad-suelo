@@ -11,6 +11,8 @@ import pytest
 pytest.importorskip("playwright")
 from playwright.sync_api import Page, expect  # noqa: E402
 
+from calidad_suelo import __version__  # noqa: E402
+
 pytestmark = pytest.mark.e2e
 
 SUELO_BUENO = {
@@ -52,16 +54,36 @@ def test_un_ph_fuera_de_rango_muestra_un_error(page: Page):
 
 
 # PRÁCTICA E2E-1 · un suelo claramente malo da «Calidad baja»
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+def test_un_suelo_malo_da_calidad_baja(page: Page):
+    page.goto("/")
+    rellenar_y_enviar(page, SUELO_MALO)
+    expect(page.get_by_test_id("categoria")).to_have_text("Calidad baja")
+    expect(page.get_by_test_id("error")).to_have_count(0)
 
 
 # PRÁCTICA E2E-2 · tras enviar, el formulario conserva la variedad y la orientación elegidas
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+def test_el_formulario_conserva_variedad_y_orientacion(page: Page):
+    page.goto("/")
+    rellenar_y_enviar(page, SUELO_BUENO, variedad="Garnacha", orientacion="Sur")
+    expect(page.get_by_test_id("resultado")).to_be_visible()
+    expect(page.get_by_label("Variedad")).to_have_value("Garnacha")
+    expect(page.get_by_label("Orientación")).to_have_value("Sur")
+    expect(page.get_by_label("pH", exact=True)).to_have_value("7.0")  # y los números escritos
 
 
 # PRÁCTICA E2E-3 · un texto en un campo numérico muestra el error «debe ser un número»
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+def test_un_texto_en_un_campo_numerico_muestra_error(page: Page):
+    page.goto("/")
+    rellenar_y_enviar(page, {**SUELO_BUENO, "Humedad (%)": "mucha"})
+    expect(page.get_by_test_id("error")).to_contain_text("debe ser un número")
+    expect(page.get_by_test_id("error")).to_contain_text("Humedad (%)")
+    expect(page.get_by_test_id("resultado")).to_have_count(0)
 
 
 # PRÁCTICA E2E-4 · el endpoint /salud responde «ok» y el pie de página muestra la versión
-# TODO: escribe aquí tu prueba (consulta guias/guia_pruebas.md)
+def test_salud_responde_ok_y_el_pie_muestra_la_version(page: Page):
+    respuesta = page.request.get("/salud")
+    assert respuesta.ok
+    assert respuesta.json() == {"estado": "ok", "version": __version__}
+    page.goto("/")
+    expect(page.locator("footer")).to_have_text(f"Versión {__version__}")

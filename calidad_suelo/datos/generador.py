@@ -57,6 +57,10 @@ def generar_dataset(
 
     Raises:
         ValueError: Si algún parámetro está fuera de rango.
+
+    Examples:
+        >>> generar_dataset(3, n_parcelas=1).shape
+        (3, 14)
     """
     if n_registros < 1 or n_parcelas < 1:
         raise ValueError("n_registros y n_parcelas deben ser mayores que 0")

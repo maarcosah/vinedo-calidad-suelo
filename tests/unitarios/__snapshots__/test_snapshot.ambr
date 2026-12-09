@@ -1,9 +1,30 @@
 # serializer version: 1
+# name: test_snapshot_de_error_por_parcela_con_nan
+  dict({
+    'P01': 1.75,
+    'P02': 5.0,
+    'P03': 'NaN',
+  })
+# ---
 # name: test_snapshot_de_evaluar
   dict({
     'mae': 2.0,
     'r2': 0.964,
     'rmse': 2.1213,
+  })
+# ---
+# name: test_snapshot_de_mosaico_de_colores_solidos
+  dict({
+    'rasgos': dict({
+      'b_medio': 113.75,
+      'brillo': 113.75,
+      'g_medio': 113.75,
+      'r_medio': 113.75,
+    }),
+    'tamano': tuple(
+      8,
+      8,
+    ),
   })
 # ---
 # name: test_snapshot_de_rasgos_de_imagen
