@@ -1,0 +1,16 @@
+# serializer version: 1
+# name: test_snapshot_de_evaluar
+  dict({
+    'mae': 2.0,
+    'r2': 0.964,
+    'rmse': 2.1213,
+  })
+# ---
+# name: test_snapshot_de_rasgos_de_imagen
+  dict({
+    'b_medio': 128.0,
+    'brillo': 120.91,
+    'g_medio': 120.0,
+    'r_medio': 120.0,
+  })
+# ---

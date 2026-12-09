@@ -1,0 +1,13 @@
+# Dependencias opcionales. Instálalas solo cuando llegues a esa parte:
+#   Parte E (E2E con Playwright)         -> pytest-playwright     (después: playwright install chromium)
+#   Parte E (Testcontainers)             -> testcontainers + psycopg2-binary   (necesita Docker)
+#   Parte G (empaquetado y publicación)  -> build + twine
+pytest-playwright>=0.5
+testcontainers>=4.8
+psycopg2-binary>=2.9
+build>=1.0
+twine>=5.0
+
+# Para la Parte H (informe en PDF)
+markdown>=3.5
+xhtml2pdf>=0.2.16

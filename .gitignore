@@ -1,0 +1,27 @@
+# Entornos virtuales
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Datos y resultados generados (se reproducen con el generador y la semilla)
+datos/*.csv
+datos/*.db
+datos/imagenes/
+resultados/*
+!resultados/.gitkeep
+test-results/
+
+# Cuadernos
+.ipynb_checkpoints/
+
+# NOTA: la carpeta informes/ SÍ se versiona (informes de pruebas, cobertura y capturas)

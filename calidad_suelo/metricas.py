@@ -1,0 +1,64 @@
+"""Métricas de evaluación del modelo."""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Sequence
+
+import numpy as np
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+
+def media(valores: Sequence[float]) -> float:
+    """Calcula la media aritmética de una secuencia de números.
+
+    Args:
+        valores: Secuencia no vacía de números.
+
+    Returns:
+        La media aritmética.
+
+    Raises:
+        ValueError: Si la secuencia está vacía.
+
+    Examples:
+        >>> media([7, 8, 9])
+        8.0
+        >>> media([10])
+        10.0
+    """
+    return sum(valores) / len(valores)
+
+
+def evaluar(y_real: Sequence[float], y_pred: Sequence[float]) -> dict[str, float]:
+    # TODO: añade el docstring (estilo Google: resumen, Args, Returns, Raises)
+    if len(y_real) != len(y_pred):
+        raise ValueError("y_real e y_pred deben tener la misma longitud")
+    return {
+        "mae": round(float(mean_absolute_error(y_real, y_pred)), 4),
+        "rmse": round(float(np.sqrt(mean_squared_error(y_real, y_pred))), 4),
+        "r2": round(float(r2_score(y_real, y_pred)), 4),
+    }
+
+
+def error_medio_por_parcela(
+    parcelas: Iterable[str],
+    y_real: Iterable[float],
+    y_pred: Iterable[float],
+    todas_las_parcelas: Iterable[str],
+) -> dict[str, float]:
+    """Calcula el error absoluto medio de cada parcela.
+
+    Args:
+        parcelas: Parcela de cada predicción.
+        y_real: Valores reales.
+        y_pred: Valores predichos.
+        todas_las_parcelas: Parcelas que deben aparecer en el resultado.
+
+    Returns:
+        Diccionario ``{parcela: error medio}``. Las parcelas sin ninguna
+        predicción devuelven ``NaN`` en lugar de provocar un error.
+    """
+    errores: dict[str, list[float]] = {p: [] for p in todas_las_parcelas}
+    for parcela, real, pred in zip(parcelas, y_real, y_pred):
+        errores[parcela].append(abs(real - pred))
+    return {p: media(e) for p, e in errores.items()}

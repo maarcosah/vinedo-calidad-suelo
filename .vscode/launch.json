@@ -1,0 +1,104 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Entrenar (datos por defecto)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "calidad_suelo.entrenar",
+      "args": [
+        "--datos",
+        "datos/suelo_vinedo.csv"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Entrenar (SQLite)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "calidad_suelo.entrenar",
+      "args": [
+        "--datos",
+        "datos/suelo_vinedo.db"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Generar dataset pequeño (30 filas)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "calidad_suelo.datos.generador",
+      "args": [
+        "--n-registros",
+        "30",
+        "--salida",
+        "datos/suelo_pequeno"
+      ],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Entrenar (dataset pequeño)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "calidad_suelo.entrenar",
+      "args": [
+        "--datos",
+        "datos/suelo_pequeno.csv",
+        "--salida",
+        "resultados/pequeno"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Ejercicios de depuración (pregunta el nº)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ejercicios/practica_depurador.py",
+      "args": [
+        "--ejercicio",
+        "${input:ejercicio}"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Imágenes: generar muestras y mosaico",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "calidad_suelo.imagenes",
+      "args": [
+        "--datos",
+        "datos/suelo_vinedo.csv",
+        "--max",
+        "48"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Aplicación web (Flask)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "calidad_suelo.web",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "ejercicio",
+      "type": "pickString",
+      "description": "¿Qué ejercicio quieres depurar?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "default": "1"
+    }
+  ]
+}

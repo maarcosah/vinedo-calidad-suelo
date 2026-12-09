@@ -1,0 +1,76 @@
+"""Limpieza, codificación y partición de los datos de suelo."""
+
+from __future__ import annotations
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+from .config import (
+    COLUMNAS_CATEGORICAS,
+    COLUMNAS_NUMERICAS,
+    OBJETIVO,
+    RANGOS_VALIDOS,
+    SEMILLA,
+)
+
+
+def filtrar_valores_imposibles(df: pd.DataFrame, rangos: dict | None = None) -> pd.DataFrame:
+    """Elimina las filas con lecturas fuera de su rango físico.
+
+    Los valores nulos se conservan: se tratan después en ``preparar_matriz``.
+
+    Args:
+        df: Lecturas de los sensores.
+        rangos: Diccionario ``{columna: (mínimo, máximo)}``. Por defecto se
+            usa ``config.RANGOS_VALIDOS``.
+
+    Returns:
+        Copia del DataFrame sin las filas con valores imposibles.
+    """
+    rangos = RANGOS_VALIDOS if rangos is None else rangos
+    es_valida = pd.Series(True, index=df.index)
+    for columna, (minimo, maximo) in rangos.items():
+        fuera_de_rango = (df[columna] < minimo) & (df[columna] > maximo)
+        es_valida &= ~fuera_de_rango
+    return df[es_valida].copy()
+
+
+def preparar_matriz(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
+    # TODO: añade el docstring (estilo Google: resumen, Args, Returns, Raises)
+    columnas = COLUMNAS_NUMERICAS + COLUMNAS_CATEGORICAS
+    X = df[columnas].dropna()
+    X = pd.get_dummies(X, columns=COLUMNAS_CATEGORICAS, dtype=float)
+    y = df[OBJETIVO]
+    return X, y
+
+
+def dividir_y_escalar(
+    X: pd.DataFrame,
+    y: pd.Series,
+    test_size: float = 0.2,
+    semilla: int = SEMILLA,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series, StandardScaler]:
+    """Divide en entrenamiento y prueba, y estandariza las variables.
+
+    El escalador se ajusta únicamente con el conjunto de entrenamiento para
+    evitar fuga de datos (data leakage).
+
+    Args:
+        X: Matriz de entrada.
+        y: Objetivo.
+        test_size: Proporción de filas para prueba (entre 0 y 1).
+        semilla: Semilla de la partición.
+
+    Returns:
+        Tupla ``(X_ent, X_pru, y_ent, y_pru, escalador)``.
+
+    Raises:
+        ValueError: Si ``test_size`` no está entre 0 y 1.
+    """
+    escalador = StandardScaler().fit(X)
+    X_esc = pd.DataFrame(escalador.transform(X), columns=X.columns, index=X.index)
+    X_ent_esc, X_pru_esc, y_ent, y_pru = train_test_split(
+        X_esc, y, test_size=test_size, random_state=semilla
+    )
+    return X_ent_esc, X_pru_esc, y_ent, y_pru, escalador

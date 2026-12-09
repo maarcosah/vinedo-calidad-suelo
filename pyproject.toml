@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calidad_suelo"
+dynamic = ["version"]          # la versión vive en un único sitio: calidad_suelo/__init__.py
+description = "Componente reutilizable para predecir la calidad del suelo en viñedos"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nombre Apellidos" }]
+keywords = ["viñedo", "suelo", "aprendizaje automático", "regresión"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Education",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+    "flask>=3.0",
+    "sqlalchemy>=2.0",
+]
+
+[project.urls]
+Repository = "https://github.com/TU_USUARIO/vinedo-calidad-suelo"
+
+[project.scripts]
+calidad-suelo-entrenar = "calidad_suelo.entrenar:main"
+calidad-suelo-web = "calidad_suelo.web:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "pytest-html>=4.0",
+    "pytest-bdd>=8.0",
+    "hypothesis>=6.100",
+    "syrupy>=4.6",
+]
+e2e = ["pytest-playwright>=0.5"]
+contenedores = ["testcontainers>=4.8", "psycopg2-binary>=2.9"]
+publicacion = ["build>=1.0", "twine>=5.0"]
+
+[tool.setuptools.dynamic]
+version = { attr = "calidad_suelo.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["calidad_suelo*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-m 'not e2e'"
+markers = [
+    "docker: necesita un demonio Docker en marcha (Testcontainers)",
+    "e2e: prueba de extremo a extremo con Playwright (necesita un navegador instalado)",
+]
+doctest_optionflags = ["NORMALIZE_WHITESPACE", "ELLIPSIS"]
+
+[tool.coverage.run]
+source = ["calidad_suelo"]
+branch = true
