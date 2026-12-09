@@ -60,6 +60,14 @@ def error_medio_por_parcela(
     Returns:
         Diccionario ``{parcela: error medio}``. Las parcelas sin ninguna
         predicción devuelven ``NaN`` en lugar de provocar un error.
+
+    Examples:
+        >>> errores = error_medio_por_parcela(["P01", "P01"], [10, 20], [12, 16], ["P01", "P02"])
+        >>> errores["P01"]
+        3.0
+        >>> import math
+        >>> math.isnan(errores["P02"])
+        True
     """
     errores: dict[str, list[float]] = {p: [] for p in todas_las_parcelas}
     for parcela, real, pred in zip(parcelas, y_real, y_pred):

@@ -115,6 +115,10 @@ def redimensionar(imagen: Image.Image, tamano: tuple[int, int]) -> Image.Image:
 
     Raises:
         ValueError: Si el ancho o el alto no son positivos.
+
+    Examples:
+        >>> redimensionar(Image.new("RGB", (10, 10)), (4, 6)).size
+        (4, 6)
     """
     ancho, alto = tamano
     if ancho <= 0 or alto <= 0:
@@ -144,6 +148,10 @@ def rasgos_imagen(imagen: Image.Image) -> dict[str, float]:
 
     Returns:
         Diccionario con ``r_medio``, ``g_medio``, ``b_medio`` y ``brillo`` (2 decimales).
+
+    Examples:
+        >>> rasgos_imagen(Image.new("RGB", (4, 4), (100, 150, 200)))
+        {'r_medio': 100.0, 'g_medio': 150.0, 'b_medio': 200.0, 'brillo': 140.75}
     """
     pixeles = np.asarray(imagen.convert("RGB"), dtype=np.float64)  # forma (alto, ancho, 3)
     r, g, b = (float(pixeles[..., canal].mean()) for canal in range(3))
