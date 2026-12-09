@@ -40,7 +40,12 @@ def generar_imagen_muestra(
 
     Returns:
         Imagen RGB.
+
+    Raises:
+        ValueError: Si el ancho o el alto no son positivos.
     """
+    if tamano[0] <= 0 or tamano[1] <= 0:
+        raise ValueError(f"El ancho y el alto deben ser positivos: {tamano}")
     rng = np.random.default_rng(semilla)
     oscuridad = np.clip(0.55 * humedad_pct / 45 + 0.45 * materia_organica_pct / 3.5, 0, 1)
     base = np.array([176.0, 132.0, 92.0]) * (1 - 0.65 * oscuridad)

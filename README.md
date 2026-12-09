@@ -2,7 +2,7 @@
 
 Componente de Python que estima el **índice de calidad del suelo (0-100)** de una parcela de viñedo a partir de las lecturas de sus sensores (humedad, pH, temperatura, conductividad, materia orgánica, nitrógeno y radiación), la altitud, la variedad y la orientación. Incluye la lectura de datos desde CSV, SQLite o cualquier base de datos de SQLAlchemy, la limpieza de fallos de sensor, un modelo de regresión (bosque aleatorio o Ridge), métricas, gráficos, el tratamiento de las fotos de las muestras con Pillow y una pequeña aplicación web. Está pensado para el equipo de datos de la cooperativa que tenga que **mantenerlo o ampliarlo**: decidir dónde regar o fertilizar es cosa de la aplicación que lo use.
 
-> Versión actual: **0.1.0** · Python ≥ 3.10 · Licencia MIT · Historial en [`CHANGELOG.md`](CHANGELOG.md)
+> Versión actual: **0.1.1** · Python ≥ 3.10 · Licencia MIT · Historial en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## 1. Entorno y dependencias
 

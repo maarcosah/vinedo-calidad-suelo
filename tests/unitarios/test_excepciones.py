@@ -5,7 +5,7 @@ from PIL import Image
 
 from calidad_suelo.datos.generador import generar_dataset
 from calidad_suelo.datos.repositorio_sql import RepositorioSQL
-from calidad_suelo.imagenes import cargar_imagen, guardar_muestras, redimensionar
+from calidad_suelo.imagenes import cargar_imagen, generar_imagen_muestra, guardar_muestras, redimensionar
 from calidad_suelo.modelos.regresor import RegresorCalidadSuelo
 from calidad_suelo.preprocesado import dividir_y_escalar, preparar_matriz
 
@@ -71,3 +71,10 @@ def test_dividir_rechaza_test_size_fuera_de_rango(df_sintetico, test_size):
 def test_preparar_matriz_sin_columna_lanza_keyerror(df_sintetico):
     with pytest.raises(KeyError, match="ph"):
         preparar_matriz(df_sintetico.drop(columns="ph"))
+
+
+# v0.1.1 · Regresión del defecto 9: generar_imagen_muestra aceptaba tamaños no positivos
+@pytest.mark.parametrize("tamano", [(0, 5), (5, 0), (-3, 4)], ids=["ancho_cero", "alto_cero", "ancho_negativo"])
+def test_generar_imagen_muestra_tamano_no_positivo_lanza_valueerror(tamano):
+    with pytest.raises(ValueError, match="positivos"):
+        generar_imagen_muestra(20, 2.0, tamano=tamano)
