@@ -49,7 +49,7 @@ class RepositorioLecturas:
         df["fecha"] = pd.to_datetime(df["fecha"], format="%d/%m/%Y")
         return df
 
-    def filtrar_por_parcela(self, parcela_id: str) -> pd.DataFrame
+    def filtrar_por_parcela(self, parcela_id: str) -> pd.DataFrame:
         # TODO: añade el docstring (estilo Google: resumen, Args, Returns, Raises)
         df = self.cargar()
         return df[df["parcela_id"] == parcela_id].reset_index(drop=True)
