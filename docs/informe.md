@@ -371,7 +371,7 @@ Nota: si se abre `pytest.html` con doble clic desde una carpeta cuya ruta tiene 
 
 ![E7b](capturas/E7b_traza_playwright.png)
 
-*Figura E7b · Traza abierta con `playwright show-trace`.*
+*Figura E7b · Traza de E2E-1 abierta con `playwright show-trace`: a la izquierda las 15 acciones de la prueba (rellenar, elegir, pulsar y las dos comprobaciones) y en el centro la página tal como estaba en la última comprobación, con «Calidad baja» y sin mensaje de error.*
 
 ![E4](capturas/E4_doctests.png)
 
@@ -421,7 +421,11 @@ La primera mutación demuestra que los casos límite son imprescindibles: un err
 
 ![F2](capturas/F2_readme_github.png)
 
-*Figura F2 · README renderizado en GitHub, con el diagrama Mermaid.*
+*Figura F2 · README renderizado en GitHub.*
+
+![F2b](capturas/F2b_readme_mermaid_github.png)
+
+*Figura F2b · GitHub dibuja el diagrama de clases Mermaid del README sin necesidad de ninguna herramienta.*
 
 ## 8. Parte G · Empaquetado y distribución
 
@@ -480,11 +484,13 @@ Cada versión recorrió el ciclo completo: prueba nueva en rojo, código, bater�
 
 ![G5b](capturas/G5b_instalacion_desde_github.png)
 
-*Figura G5b · La misma instalación desde GitHub.*
+*Figura G5b · La misma instalación desde GitHub (`git+https://github.com/maarcosah/vinedo-calidad-suelo.git@v0.1.1` y después `@v0.2.0`), en un entorno limpio y ejecutando desde `%TEMP%`.*
 
 ![G6](capturas/G6_release_github.png)
 
-*Figura G6 · Release v0.2.0 en GitHub con el wheel y el sdist adjuntos.*
+*Figura G6 · Release v0.2.0 en GitHub con el wheel y el sdist adjuntos. También publiqué la Release v0.1.1 con los suyos.*
+
+Un detalle que ilustra la inmutabilidad: al publicar cambié de cuenta de GitHub (de `maarcosah-fp`, la que había puesto en los metadatos, a `maarcosah`). Los paquetes de v0.1.1 y v0.2.0 ya estaban construidos desde sus etiquetas, así que su `METADATA` conserva la URL antigua. No los he reconstruido ni he movido las etiquetas: he corregido la URL en `main` (PR #11) y la llevará la próxima versión.
 
 **Preguntas.**
 
@@ -557,8 +563,8 @@ Cada versión recorrió el ciclo completo: prueba nueva en rojo, código, bater�
 
 | Dato | Valor |
 |---|---|
-| Nº de commits | 57 commits de trabajo (contando el último ajuste de este informe) y 10 de fusión |
-| Pull Requests fusionados | 10 (una rama por parte: `chore/entorno`, `fix/depuracion`, `feature/imagenes`, `feature/pruebas`, `docs/guia-desarrollador`, `chore/metadatos`, `release/v0.1.1`, `release/v0.2.0`, `docs/cuaderno-colab`, `docs/informe-final`) |
+| Nº de commits | 59 commits de trabajo y 11 de fusión |
+| Pull Requests fusionados | 10 (una rama por parte: `chore/entorno`, `fix/depuracion`, `feature/imagenes`, `feature/pruebas`, `docs/guia-desarrollador`, `chore/metadatos`, `release/v0.1.1`, `release/v0.2.0`, `docs/cuaderno-colab`, `docs/informe-final`), más el #11 (`docs/publicacion-github`), que apunta las URL a la cuenta definitiva y añade las capturas de GitHub |
 | Etiquetas | v0.1.0 · v0.1.1 · v0.2.0 |
 
 Los mensajes siguen *Conventional Commits* (`tipo(ámbito): descripción`) con la descripción en español y en imperativo, y cada commit hace una sola cosa: un error corregido, una función o un fichero de pruebas. Así el historial cuenta la práctica y cualquier cambio se puede revertir por separado.
@@ -569,7 +575,7 @@ Los mensajes siguen *Conventional Commits* (`tipo(ámbito): descripción`) con l
 
 ![H2](capturas/H2_pull_requests.png)
 
-*Figura H2 · Pull Requests fusionados en GitHub.*
+*Figura H2 · Los Pull Requests de las partes, fusionados en GitHub (<https://github.com/maarcosah/vinedo-calidad-suelo/pulls?q=is%3Apr+is%3Aclosed>). Las fusiones las hice en local con `git merge --no-ff`; al publicar, subí cada rama y abrí su PR antes de subir `main`, y GitHub los marcó como fusionados al recibir los commits de fusión. El #11 lo fusioné ya desde GitHub.*
 
 ## 10. Conclusiones
 
