@@ -18,9 +18,9 @@ Todos los resultados usan **2000 registros y semilla 42**. Las capturas de termi
 | matplotlib · seaborn · pillow | 3.11.2 · 0.13.2 · 13.0.0 | 3.11.2 · 0.13.2 · 13.0.0 |
 | pytest · pytest-cov · pytest-bdd | 9.2.0 · 7.1.0 · 9.0.1 | 9.2.0 · 7.1.0 · 9.0.1 |
 
-Versiones en Colab: **[PENDIENTE: copiar la salida de la celda de versiones del cuaderno ejecutado en Colab]**.
+Versiones en Colab (17/12/2026): **Python 3.13.18** · numpy 2.4.6 · pandas 2.2.3 · matplotlib 3.10.0 · seaborn 0.13.2 · scikit-learn 1.6.1 (figura A1c).
 
-¿Coinciden con las locales y por qué importa? En local tengo pandas 3.1 y scikit-learn 1.10, que son más nuevas que las que suele traer Colab. Importa porque un mismo código puede comportarse distinto entre versiones: lo he visto en esta práctica, donde pandas 3 avisa de que `DatetimeIndex.dayofyear` está obsoleto (en pandas 2 no avisa) y he tenido que cambiarlo por `day_of_year`. Si no fijo las versiones (con `requirements.lock.txt` o `uv.lock`), dentro de unos meses los resultados podrían no reproducirse o el código podría dejar de funcionar.
+¿Coinciden con las locales y por qué importa? **No**: en local tengo pandas 3.1 y scikit-learn 1.10, bastante más nuevas que las de Colab (pandas 2.2 y scikit-learn 1.6), y también cambia Python (3.12 en el `venv`, 3.13 en Colab). Se nota en los resultados: con los mismos datos y la misma semilla, el bosque da en Colab MAE 2,2478 y R² 0,830, y en local MAE 2,2400 y R² 0,831. La diferencia es pequeña, pero existe, porque la implementación del bosque cambia entre versiones de scikit-learn. Importa porque un mismo código puede comportarse distinto entre versiones: lo he visto en esta práctica, donde pandas 3 avisa de que `DatetimeIndex.dayofyear` está obsoleto (en pandas 2 no avisa) y he tenido que cambiarlo por `day_of_year`. Si no fijo las versiones (con `requirements.lock.txt` o `uv.lock`), dentro de unos meses los resultados podrían no reproducirse o el código podría dejar de funcionar.
 
 ## 2. Parte A · Prototipo en Colab
 
@@ -37,12 +37,16 @@ Tiempos de entrenamiento del bosque aleatorio (300 árboles) según el entorno:
 | Entorno | Núcleos | GPU | `n_jobs=1` (s) | `n_jobs=-1` (s) |
 |---|---|---|---|---|
 | Local (mi PC) | 12 | NVIDIA RTX 2060 (no la usa) | 1,14 | 0,30 |
-| Colab · CPU | [PENDIENTE] | no | [PENDIENTE] | [PENDIENTE] |
-| Colab · GPU | [PENDIENTE] | [PENDIENTE: T4] | [PENDIENTE] | [PENDIENTE] |
+| Colab · CPU | 2 | no | 10,06 | 5,72 |
+| Colab · GPU | 2 | Tesla T4 (15 GB, no la usa) | 4,06 | 4,82 |
 
 ![A1 · Entorno de Colab con CPU y con GPU](capturas/A1_entorno_colab_cpu_gpu.png)
 
-*Figura A1 · Celda de entorno en Colab, con CPU y con GPU.*
+*Figura A1 · Celda de entorno en Colab: primero con entorno CPU (2 núcleos, sin GPU) y después con GPU (la misma CPU de 2 núcleos más una Tesla T4).*
+
+![A1c · Versiones en Colab](capturas/A1c_versiones_colab.png)
+
+*Figura A1c · Versiones de las librerías en Colab.*
 
 ![A1 · Entorno local](capturas/A1_entorno_local.png)
 
@@ -50,7 +54,11 @@ Tiempos de entrenamiento del bosque aleatorio (300 árboles) según el entorno:
 
 ![A2 · Resultados y tiempos](capturas/A2_resultados_y_tiempos.png)
 
-*Figura A2 · Tabla de resultados de los tres modelos y tiempos de entrenamiento de un bosque de 300 árboles. El bosque multiplica por más de seis el R² de Ridge.*
+*Figura A2 · Tabla de resultados de los tres modelos y tiempos de entrenamiento de un bosque de 300 árboles, en local. El bosque multiplica por más de seis el R² de Ridge.*
+
+![A2b · Resultados y tiempos en Colab](capturas/A2b_resultados_y_tiempos_colab.png)
+
+*Figura A2b · Lo mismo en Colab: la tabla de resultados y los tiempos con entorno CPU y con GPU.*
 
 ![A3 · Humedad frente a índice](capturas/A3_humedad_frente_indice.png)
 
@@ -58,11 +66,11 @@ Tiempos de entrenamiento del bosque aleatorio (300 árboles) según el entorno:
 
 **Conclusiones.**
 
-- **¿Se acelera scikit-learn con la GPU?** No. Los estimadores de scikit-learn se ejecutan en CPU; cambiar el entorno de Colab a GPU solo cambia la máquina asignada, no el cálculo. La GPU sirve para redes neuronales (PyTorch, TensorFlow) o para librerías específicas como cuML o XGBoost con GPU.
-- **¿Y con más núcleos?** Sí: los árboles de un bosque son independientes, así que `n_jobs=-1` los reparte entre núcleos. En mi PC (12 núcleos) pasa de 1,14 s a 0,30 s, unas 3,8 veces más rápido (no 12, porque hay un coste de repartir el trabajo y juntar resultados). Colab ofrece 2 núcleos, así que allí la mejora es como mucho de ×2.
+- **¿Se acelera scikit-learn con la GPU?** No. Los estimadores de scikit-learn se ejecutan en CPU; la T4 no se usa. Aun así, en Colab el entorno «GPU» fue más rápido con `n_jobs=1` (4,06 s frente a 10,06 s): no por la GPU, sino porque esa máquina virtual tiene una CPU más rápida que la del entorno «CPU» gratuito. Es un buen ejemplo de que hay que medir y entender qué se está midiendo. La GPU sirve para redes neuronales (PyTorch, TensorFlow) o para librerías específicas como cuML o XGBoost con GPU.
+- **¿Y con más núcleos?** Depende de cuántos haya. Los árboles de un bosque son independientes, así que `n_jobs=-1` los reparte entre núcleos. En mi PC (12 núcleos) pasa de 1,14 s a 0,30 s, unas 3,8 veces más rápido (no 12, porque repartir el trabajo y juntar los resultados tiene un coste). Colab solo da 2 núcleos: en el entorno CPU la mejora fue de ×1,8 (10,06 → 5,72 s), cerca del máximo teórico de ×2, y en el entorno GPU `n_jobs=-1` fue incluso **más lento** (4,06 → 4,82 s), porque con 2 núcleos y un entrenamiento corto el coste de repartir supera la ganancia.
 - **¿Por qué rinde peor Ridge?** Porque es un modelo lineal y el índice depende de forma no lineal de las variables: la humedad, el pH y la temperatura entran como campanas de Gauss y la conductividad como una sigmoide. Una recta no puede subir y luego bajar; un árbol sí, porque corta la humedad en tramos.
 - **¿Es lineal la relación humedad-índice?** No: el índice es máximo hacia el 27 % de humedad y baja tanto con suelo seco como encharcado. La correlación lineal (-0,004) no lo detecta, pero en las importancias del bosque la humedad pesa un 67 %.
-- Las métricas del bosque en el cuaderno (MAE 2,24 · RMSE 2,8063 · R² 0,8306) son **idénticas** a las del componente ya corregido: es una buena comprobación de que el componente hace lo mismo que el prototipo.
+- Las métricas del bosque en el cuaderno ejecutado en local (MAE 2,24 · RMSE 2,8063 · R² 0,8306) son **idénticas** a las del componente ya corregido: es una buena comprobación de que el componente hace lo mismo que el prototipo. En Colab salen MAE 2,2478 · RMSE 2,811 · R² 0,830, por la diferencia de versiones explicada en el apartado 1.
 
 **Preguntas de diagnóstico del cuaderno.**
 
@@ -91,7 +99,7 @@ Tiempos de entrenamiento del bosque aleatorio (300 árboles) según el entorno:
 
 ![B5](capturas/B5_interprete_vscode.png)
 
-*Figura B5 · Intérprete del `venv` seleccionado en VS Code.*
+*Figura B5 · «Python: Select Interpreter» en VS Code: está seleccionado el intérprete del `venv` del proyecto (Python 3.12.10), que también aparece en la barra de estado.*
 
 **Qué falló y cómo lo corregí.** `visualizacion.py` hace `import seaborn`, pero nadie la había declarado: ni en `requirements.txt` ni en `pyproject.toml`. En Colab no se notaba porque ya viene instalada. Con pip la instalé, la añadí a `requirements.txt` (`seaborn>=0.13`) y congelé las versiones exactas con `pip freeze > requirements.lock.txt`. Con uv usé `uv add seaborn`, que la declara en `pyproject.toml` y regenera `uv.lock` en un solo paso. Así la dependencia queda declarada en los tres sitios donde se instala el proyecto: `requirements.txt`, `pyproject.toml` y los dos ficheros lock.
 
@@ -125,17 +133,19 @@ Observación: `regresor.py` también importa `joblib`, que tampoco está declara
 
 Al terminar, el programa ya no fallaba (R² 0,806), pero seguía teniendo **dos errores silenciosos** que destaparon las pruebas de la Parte E: el filtro de rangos con `&` y la fuga de datos del escalador. Después de corregirlos el R² sube a 0,831.
 
+Como los errores ya están corregidos en `main`, las capturas del depurador (C2 a C8) las hice sobre una copia temporal del repositorio (`git worktree add --detach … 3b68679`), en el estado justo anterior a corregir el error engañoso y los tres ejercicios. En esa copia cambié `console` a `internalConsole` en `launch.json` para que la salida del programa y los logpoints aparezcan en la consola de depuración.
+
 ![C1](capturas/C1_tracebacks.png)
 
 *Figura C1 · Los cuatro tracebacks, en orden, y la ejecución final correcta.*
 
 ![C2](capturas/C2_depurador_error_enganoso.png)
 
-*Figura C2 · Depurador detenido en el error engañoso: Variables y Pila de llamadas.*
+*Figura C2 · Depurador detenido en la línea de `train_test_split` (donde salta el error engañoso): en Variables y en la consola de depuración, `X` tiene 1614 filas e `y` 2000 (386 de diferencia); la Pila de llamadas muestra que venimos de `ejecutar`.*
 
 ![C3](capturas/C3_depurador_otros.png)
 
-*Figura C3 · Otras paradas del depurador durante el bloque guiado.*
+*Figura C3 · Dos paradas más. Arriba: en la Pila de llamadas subo al marco `ejecutar` (entrenar.py:51), donde se llama a `preparar_matriz`. Abajo: punto de parada al final de `preparar_matriz`; el `dropna()` ha quitado 386 filas con nulos a `X` pero no a `y`, y sus índices ya no coinciden (`False`).*
 
 ### 4.2 Depurador avanzado
 
@@ -164,23 +174,23 @@ Las respuestas las comprobé también con un script que emula los breakpoints co
 
 ![C4](capturas/C4_pila_redondear.png)
 
-*Figura C4 · Pila de llamadas dentro de `_redondear`.*
+*Figura C4 · Punto de parada dentro de `_redondear`: la Pila de llamadas tiene 6 marcos (`_redondear`, `calcular_deficit`, `litros_acumulados`, `ejercicio_1`, `main`, `<module>`) y `valor = 8.0`.*
 
 ![C5](capturas/C5_condicion_i50.png)
 
-*Figura C5 · Condición `i == 50` y panel Variables.*
+*Figura C5 · Punto de parada condicional `i == 50`: `acumulado = 818.75` y la lectura `{'id': 50, 'parcela_id': 'P03', 'humedad_pct': 19.0, 'ph': 7.2}`.*
 
 ![C6](capturas/C6_valor_diccionario.png)
 
-*Figura C6 · Parada por valor en un diccionario y comprobación `is`.*
+*Figura C6 · Condición `lectura["parcela_id"] == "P03" and lectura["humedad_pct"] < 16`: para en la lectura id 56. En la consola, `resumen["P01"] is resumen["P02"]` da `True` y P01 tiene las alertas `[0, 10, 23, 46]`, que en realidad son de varias parcelas.*
 
 ![C7](capturas/C7_longitud_estado.png)
 
-*Figura C7 · Parada por longitud/estado en la segunda llamada.*
+*Figura C7 · Condición `i == 0 and len(ventana_actual) > 0`: para en la segunda llamada con `ventana_actual = [16.0, 23.5, 31.0, 15.5, 23.0]`, que es el mismo objeto que `agrupar_en_ventanas.__defaults__[1]` (`True`).*
 
 ![C8](capturas/C8_excepcion_logpoint.png)
 
-*Figura C8 · Raised Exceptions y salida del logpoint.*
+*Figura C8 · Con «Raised Exceptions» marcado y el logpoint en la línea 109, la consola muestra «Procesando fila …» de la 0 a la 37 sin parar el programa. Arriba: para en `a_float` con `ValueError: could not convert string to float: 'N/D'`. Abajo: en el marco `convertir_lecturas`, `i = 37`.*
 
 ![C9](capturas/C9_ejercicios_antes_despues.png)
 
@@ -563,8 +573,8 @@ Un detalle que ilustra la inmutabilidad: al publicar cambié de cuenta de GitHub
 
 | Dato | Valor |
 |---|---|
-| Nº de commits | 59 commits de trabajo y 11 de fusión |
-| Pull Requests fusionados | 10 (una rama por parte: `chore/entorno`, `fix/depuracion`, `feature/imagenes`, `feature/pruebas`, `docs/guia-desarrollador`, `chore/metadatos`, `release/v0.1.1`, `release/v0.2.0`, `docs/cuaderno-colab`, `docs/informe-final`), más el #11 (`docs/publicacion-github`), que apunta las URL a la cuenta definitiva y añade las capturas de GitHub |
+| Nº de commits | 62 commits de trabajo y 12 de fusión |
+| Pull Requests fusionados | 10 (una rama por parte: `chore/entorno`, `fix/depuracion`, `feature/imagenes`, `feature/pruebas`, `docs/guia-desarrollador`, `chore/metadatos`, `release/v0.1.1`, `release/v0.2.0`, `docs/cuaderno-colab`, `docs/informe-final`), más el #11 (`docs/publicacion-github`), que apunta las URL a la cuenta definitiva y añade las capturas de GitHub, y el #12 (`docs/capturas-colab-vscode`), con las capturas de Colab y del depurador de VS Code |
 | Etiquetas | v0.1.0 · v0.1.1 · v0.2.0 |
 
 Los mensajes siguen *Conventional Commits* (`tipo(ámbito): descripción`) con la descripción en español y en imperativo, y cada commit hace una sola cosa: un error corregido, una función o un fichero de pruebas. Así el historial cuenta la práctica y cualquier cambio se puede revertir por separado.
@@ -575,7 +585,7 @@ Los mensajes siguen *Conventional Commits* (`tipo(ámbito): descripción`) con l
 
 ![H2](capturas/H2_pull_requests.png)
 
-*Figura H2 · Los Pull Requests de las partes, fusionados en GitHub (<https://github.com/maarcosah/vinedo-calidad-suelo/pulls?q=is%3Apr+is%3Aclosed>). Las fusiones las hice en local con `git merge --no-ff`; al publicar, subí cada rama y abrí su PR antes de subir `main`, y GitHub los marcó como fusionados al recibir los commits de fusión. El #11 lo fusioné ya desde GitHub.*
+*Figura H2 · Los Pull Requests de las partes, fusionados en GitHub (<https://github.com/maarcosah/vinedo-calidad-suelo/pulls?q=is%3Apr+is%3Aclosed>). Las fusiones las hice en local con `git merge --no-ff`; al publicar, subí cada rama y abrí su PR antes de subir `main`, y GitHub los marcó como fusionados al recibir los commits de fusión. Los #11 y #12 los fusioné ya desde GitHub.*
 
 ## 10. Conclusiones
 
