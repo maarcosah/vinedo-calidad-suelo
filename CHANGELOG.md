@@ -33,7 +33,7 @@ Primera versión funcional, probada y documentada.
 - `media` lanza `ValueError` con una lista vacía y `error_medio_por_parcela` devuelve `NaN` en parcelas sin predicciones.
 - `dividir_y_escalar` ajusta el escalador solo con el entrenamiento (sin fuga de datos) y valida `test_size`.
 
-[Sin publicar]: https://github.com/maarcosah-fp/vinedo-calidad-suelo/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/maarcosah-fp/vinedo-calidad-suelo/compare/v0.1.1...v0.2.0
-[0.1.1]: https://github.com/maarcosah-fp/vinedo-calidad-suelo/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/maarcosah-fp/vinedo-calidad-suelo/releases/tag/v0.1.0
+[Sin publicar]: https://github.com/maarcosah/vinedo-calidad-suelo/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/maarcosah/vinedo-calidad-suelo/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/maarcosah/vinedo-calidad-suelo/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/maarcosah/vinedo-calidad-suelo/releases/tag/v0.1.0

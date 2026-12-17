@@ -2,7 +2,7 @@
 
 **Módulo 5149 · Desarrollo de componentes software para sistemas de aprendizaje automático**
 
-**Autor:** Marcos Álvarez Herrezuelo · **Repositorio:** <https://github.com/maarcosah-fp/vinedo-calidad-suelo> · **Versión final:** v0.2.0 · **Fecha:** 09/12/2026
+**Autor:** Marcos Álvarez Herrezuelo · **Repositorio:** <https://github.com/maarcosah/vinedo-calidad-suelo> · **Versión final:** v0.2.0 · **Fecha:** 09/12/2026
 
 **Índice:** 1. Entorno de ejecución · 2. Parte A, prototipo en Colab · 3. Parte B, entornos aislados · 4. Parte C, depuración · 5. Parte D, imágenes con Pillow · 6. Parte E, pruebas · 7. Parte F, documentación · 8. Parte G, empaquetado y distribución · 9. Parte H, Git · 10. Conclusiones · Anexo, informes de pruebas incorporados.
 

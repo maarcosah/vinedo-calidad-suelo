@@ -230,10 +230,10 @@ python -m build && python -m twine check dist/*
 python -m pip install dist/calidad_suelo-<versión>-py3-none-any.whl
 
 # Desde una etiqueta de Git (versión concreta)
-python -m pip install "git+https://github.com/maarcosah-fp/vinedo-calidad-suelo.git@v0.2.0"
+python -m pip install "git+https://github.com/maarcosah/vinedo-calidad-suelo.git@v0.2.0"
 
 # Desde la Release de GitHub
-python -m pip install https://github.com/maarcosah-fp/vinedo-calidad-suelo/releases/download/v0.2.0/calidad_suelo-0.2.0-py3-none-any.whl
+python -m pip install https://github.com/maarcosah/vinedo-calidad-suelo/releases/download/v0.2.0/calidad_suelo-0.2.0-py3-none-any.whl
 ```
 
 ## 7. Historial de cambios
