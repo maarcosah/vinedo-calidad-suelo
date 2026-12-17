@@ -1,0 +1,6 @@
+﻿PS> pip install "git+https://github.com/maarcosah/vinedo-calidad-suelo.git@v0.1.1"
+version 0.1.1 · C:\Users\usuario\AppData\Local\Temp\prueba_github\Lib\site-packages\calidad_suelo\__init__.py
+calidad_suelo     0.1.1
+PS> pip install "git+https://github.com/maarcosah/vinedo-calidad-suelo.git@v0.2.0"
+version 0.2.0 · C:\Users\usuario\AppData\Local\Temp\prueba_github\Lib\site-packages\calidad_suelo\__init__.py
+calidad_suelo     0.2.0

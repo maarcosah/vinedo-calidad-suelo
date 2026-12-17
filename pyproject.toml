@@ -29,8 +29,8 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/maarcosah-fp/vinedo-calidad-suelo"
-Changelog = "https://github.com/maarcosah-fp/vinedo-calidad-suelo/blob/main/CHANGELOG.md"
+Repository = "https://github.com/maarcosah/vinedo-calidad-suelo"
+Changelog = "https://github.com/maarcosah/vinedo-calidad-suelo/blob/main/CHANGELOG.md"
 
 [project.scripts]
 calidad-suelo-entrenar = "calidad_suelo.entrenar:main"
